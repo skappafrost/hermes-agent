@@ -1,0 +1,4 @@
+name: provider-usage
+version: "0.12.1"
+requires_hermes: ">=0.21.0"
+description: Vilao wallet plus the five most recent model calls, in the status bar.

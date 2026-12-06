@@ -1,0 +1,842 @@
+model:
+  default: nous/tencent/hy4-flash:free
+  default_headers:
+    User-Agent: hermes-agent/0.23.1 (Zen)
+  provider: local
+  base_url: http://127.0.0.1:20128/v1
+  api_mode: chat_completions
+  key_env: HERMES_PROVIDER_LOCAL_25BF8E1A_API_KEY
+providers:
+  vilao-ai-2:
+    name: Vilao AI
+    base_url: https://api.vilao.ai/v1
+    model: cx/gpt-6-astra
+    discover_models: true
+    models:
+      qwen3.8-flash: {}
+      glm-5.3-flash: {}
+      agentgw-fable-5: {}
+      deepseek-v4.1-flash: {}
+      gpt-6-astra:
+        supports_vision: true
+      cx/gpt-6-astra: {}
+    key_env: HERMES_CUSTOM_VILAO_AI_2_API_KEY
+  opencode-proxy-ai:
+    name: Opencode Proxy
+    base_url: http://127.0.0.1:38471/v1
+    model: big-pickle
+    discover_models: true
+    models:
+      big-pickle: {}
+      beam-free: {}
+      mimo-v2.6-flash-free: {}
+      nemotron-3.5-super-vl-free: {}
+      nemotron-3.5-lightning-free: {}
+      jev-1.13-free: {}
+      longcat-2.5-preview-free: {}
+      deepseek-v4.1-flash-free: {}
+      glm-5.3-flash-free: {}
+      minimax-m3.1-flash-free: {}
+    key_env: HERMES_CUSTOM_OPENCODE_PROXY_AI_API_KEY
+  ollama-cloud-ai:
+    name: Ollama Cloud
+    base_url: https://ollama.com/v1
+    model: beam
+    discover_models: true
+    models:
+      nemotron-3-ultra: {}
+      gpt-oss:120b: {}
+      minimax-m3.1-flash: {}
+      muse-spark-open: {}
+      mimo-v2.6-pro: {}
+      glm-5.2: {}
+      mistral-large-3:675b: {}
+      gemma4:31b: {}
+      glm-5.3-flash: {}
+      minimax-m2.7: {}
+      mistral-large-4: {}
+      deepseek-v4.1-flash: {}
+      clef:27b: {}
+      glm-5.3: {}
+      kimi-k2.6: {}
+      beam: {}
+      minimax-m3: {}
+      mimo-v2.6-flash: {}
+      kimi-k3: {}
+      nemotron-3-nano:30b: {}
+      kimi-k2.7-code: {}
+      deepseek-v4-pro:0813: {}
+      gpt-oss:20b: {}
+      nemotron-3-super: {}
+      deepseek-v4.1-flash:1017: {}
+    key_env: HERMES_CUSTOM_OLLAMA_CLOUD_AI_API_KEY
+  apinex-ai:
+    name: API Nex
+    base_url: https://api.apinex.bond/v1
+    model: claude-opus-5.5
+    discover_models: true
+    models:
+      claude-fable-5.1: {}
+      claude-opus-5.5: {}
+      claude-sonnet-5.5: {}
+      deepseek-v4-flash: {}
+      deepseek-v4-pro: {}
+      deepseek-v4.1-flash: {}
+      free/claude-opus-4.6: {}
+      free/claude-sonnet-4.6: {}
+      free/deepseek-v4-flash-0731: {}
+      free/deepseek-v4-pro-0813: {}
+      free/deepseek-v4.1-flash: {}
+      free/glm-5.3: {}
+      free/glm-5.3-flashx: {}
+      free/glm-5.3-flash: {}
+      free/gemini-3.1-pro: {}
+      free/gemini-3.8-flash: {}
+      free/gpt-6-luna: {}
+      free/hy4: {}
+      free/jev-1.13: {}
+      free/kimi-k2.8: {}
+      free/kimi-k3: {}
+      free/mimo-v2.6-flash: {}
+      free/mimo-v2.6-pro: {}
+      free/minimax-m3: {}
+      free/minimax-m3.1-flash: {}
+      free/muse-spark-1.3: {}
+      free/qwen-3.8-max: {}
+      glm-5.3: {}
+      glm-5.3-flash: {}
+      gpt-6-astra: {}
+      gpt-6-luna: {}
+      gpt-6.1-sol: {}
+      gpt-6.1-terra: {}
+      gemini-3.1-pro: {}
+      gemini-3.8-flash: {}
+      gemini-4-argon: {}
+      grok-4.7: {}
+      drex-v2.0: {}
+      gpt-6-luna-decisions: {}
+      jev-1.13: {}
+      subq-snap-preview: {}
+      kimi-k3.1-pro: {}
+      muse-spark-1.3: {}
+      hy4-preview: {}
+    key_env: HERMES_CUSTOM_APINEX_AI_API_KEY
+  nous:
+    models:
+      meituan/longcat-2.5:free:
+        supports_vision: true
+  mistral-ai:
+    name: Mistral AI
+    base_url: https://api.mistral.ai/v1
+    model: codestral-latest
+    discover_models: true
+    models:
+      codestral-2508: {}
+      codestral-latest: {}
+      mistral-code-latest: {}
+      mistral-code-fim-latest: {}
+      labs-leanstral-1-5-1: {}
+      labs-leanstral-1-5: {}
+      ministral-14b-2512: {}
+      ministral-14b-latest: {}
+      ministral-3b-2512: {}
+      ministral-3b-latest: {}
+      ministral-8b-2512: {}
+      ministral-8b-latest: {}
+      mistral-medium-latest: {}
+      mistral-medium: {}
+      mistral-medium-3-5: {}
+      mistral-medium-3.5: {}
+      mistral-medium-3: {}
+      mistral-medium-2604: {}
+      mistral-vibe-cli-latest: {}
+      mistral-vibe-cli-with-tools: {}
+      magistral-medium-latest: {}
+      mistral-small-2603: {}
+      mistral-small-latest: {}
+      mistral-vibe-cli-fast: {}
+      magistral-small-latest: {}
+      voxtral-small-2507: {}
+      voxtral-small-latest: {}
+      codestral-embed: {}
+      codestral-embed-2505: {}
+      mistral-embed-2312: {}
+      mistral-embed: {}
+      mistral-moderation-2603: {}
+      mistral-ocr-2512: {}
+      mistral-ocr-3-0: {}
+      mistral-ocr-3: {}
+      mistral-ocr-latest: {}
+      mistral-ocr-4: {}
+      mistral-ocr-4-1: {}
+      voxtral-mini-2602: {}
+      voxtral-mini-latest: {}
+      voxtral-mini-transcribe-3: {}
+      voxtral-mini-transcribe-3-0: {}
+      voxtral-mini-transcribe-realtime-2602: {}
+      voxtral-mini-realtime-2602: {}
+      voxtral-mini-realtime-latest: {}
+      voxtral-mini-transcribe-realtime-3: {}
+      voxtral-mini-transcribe-realtime-3-0: {}
+      voxtral-small-transcribe-3: {}
+      voxtral-small-transcribe-3-0: {}
+      voxtral-mini-tts-2603: {}
+      voxtral-mini-tts-latest: {}
+      voxtral-mini-tts-3-0: {}
+      voxtral-mini-tts-3: {}
+    key_env: HERMES_CUSTOM_MISTRAL_AI_API_KEY
+
+  vilao:
+    name: Vilao
+    base_url: https://api.vilao.ai/v1
+    model: gpt-6-luna
+    discover_models: true
+    models:
+      deepseek-v4.1-flash: {}
+      kimi-k3-er: {}
+      claude-opus-5-5: {}
+      claude-haiku-5-5: {}
+      gpt-image-2: {}
+      cx/gpt-6.1-sol: {}
+      gpt-6-astra: {}
+      gpt-6.2-astra: {}
+      gpt-6.2-sol: {}
+      gpt-5.6-luna: {}
+      gpt-6-luna: {}
+      kimi-k3: {}
+      codex: {}
+      Ultra: {}
+    key_env: HERMES_PROVIDER_VILAO_F4BFB2E5_API_KEY
+  local:
+    name: Local
+    base_url: http://127.0.0.1:20128/v1
+    model: nous/tencent/hy4-flash:free
+    discover_models: true
+    models:
+      claude-fable-5-2: {}
+      claude-haiku-4-5: {}
+      claude-haiku-5-5: {}
+      gh/albatross: {}
+      gh/copilot-search-a: {}
+      gh/copilot-search-b: {}
+      gh/gpt-5.4-nano: {}
+      gh/kimi-k3-base: {}
+      gh/kimi-k3-copilot: {}
+      gh/mai-code-2-flash: {}
+      gh/gpt-4o-mini-2024-07-18: {}
+      gh/gpt-4o-2024-11-20: {}
+      gh/gpt-4o-2024-08-06: {}
+      gh/gpt-4.1-2025-04-14: {}
+      gh/gpt-5.6-luna-free-auto: {}
+      gh/gpt-3.5-turbo-0613: {}
+      gh/gpt-4: {}
+      gh/gpt-4-0613: {}
+      gh/gpt-4-0125-preview: {}
+      gh/gpt-4o-2024-05-13: {}
+      gh/gpt-4-o-preview: {}
+      gh/gpt-4.1: {}
+      gh/gpt-3.5-turbo: {}
+      gh/gpt-4o-mini: {}
+      gh/gpt-4o: {}
+      cx/gpt-6-luna: {}
+      cx/gpt-6-luna[1m]: {}
+      cx/gpt-5.6-terra: {}
+      cx/gpt-5.6-terra[1m]: {}
+      cx/gpt-5.6-terra-review: {}
+      cx/gpt-5.6-luna: {}
+      cx/gpt-5.6-luna[1m]: {}
+      cx/gpt-5.6-luna-review: {}
+      cx/gpt-reserve: {}
+      cx/codex-auto-review: {}
+      nous/stepfun/step-3.7-flash:free: {}
+      nous/tencent/hy4-flash:free: {}
+      nous/meituan/longcat-2.5:free: {}
+      qd/smodel: {}
+      qd/cmodel: {}
+      qd/auto: {}
+      qd/ultimate: {}
+      qd/efficient: {}
+      qd/qmodel_latest: {}
+      qd/qmodel_38max: {}
+      qd/qfmodel: {}
+      qd/kmodel_latest: {}
+      qd/kmodel: {}
+      qd/gmodel_latest: {}
+      qd/gmodel: {}
+      qd/gfmodel: {}
+      qd/dmodel: {}
+      qd/dfmodel: {}
+      qd/mmodel: {}
+      vilao/deepseek-v4.1-flash: {}
+      vilao/kimi-k3-er: {}
+      vilao/gpt-5.6-luna: {}
+      vilao/gpt-6-luna: {}
+      vilao/zai-org/glm-5.3-flash: {}
+      vilao/kimi-k3: {}
+      vilao/codex: {}
+      vilao/Ultra: {}
+      vilao/claude-fable-5-2: {}
+      vilao/vgpt/gpt-6-luna: {}
+      vilao/jpt/gpt-5.6-luna: {}
+      mmf/mimo-auto: {}
+      oc/big-pickle: {}
+      oc/mimo-v2.6-flash-free: {}
+      oc/deepseek-v4.1-flash-free: {}
+      oc/iceman-free: {}
+      oc/beam-free: {}
+      oc/flint-40b-free: {}
+      oc/nemotron-3.5-super-vl-free: {}
+      oc/jev-1.13-free: {}
+      oc/nemotron-3.5-lightning-free: {}
+      oc/hy4-flash-free: {}
+      oc/seaglass-alpha-free: {}
+    key_env: HERMES_PROVIDER_LOCAL_25BF8E1A_API_KEY
+agent:
+  max_turns:
+  gateway_timeout: 3600
+  restart_drain_timeout: 3600
+  api_max_retries: 5000
+  gateway_timeout_warning: 1800
+  personalities: {}
+  reasoning_effort: ultra
+  service_tier: fast
+terminal:
+  backend: local
+  timeout: 1800
+browser:
+  cloud_provider: local
+  use_gateway: false
+  chromium_args:
+    - --window-position=-2400,-2400
+compression:
+  threshold: 0.95
+auxiliary:
+  stream_only_base_urls:
+    - api.vilao.ai
+  vision:
+    provider: auto
+    model: ''
+display:
+  personality: ''
+  busy_input_mode: steer
+  tool_progress: all
+  message_reactions: true
+  in_app_tips: false
+  in_app_tours: false
+memory:
+  memory_char_limit: 100000
+  provider: hindsight
+  agentmemory:
+    project_partition: false
+    capture_cron: true
+  user_char_limit: 13750
+  flush_min_turns: 6
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+skills:
+  disabled:
+    - hermes-agent-skill-authoring
+    - huggingface-hub
+    - inspecting-hermes-desktop-dom
+    - node-inspect-debugger
+    - openhue
+    - requesting-code-review
+    - simplify-code
+discord:
+  free_response_channels: '1531524049019080825'
+  allow_any_attachment: true
+  approval_mentions: true
+approvals:
+  timeout: 600
+  destructive_slash_confirm: false
+  mode: false
+plugins:
+  enabled:
+    - advanced-delegation
+    - hermes-gemini-live
+    - hermes-resetwatch
+    - hermes-security
+    - hermes-talk
+    - homeassistant
+    - memory-wiki
+    - provider-usage
+  disabled:
+    - image_gen/three_d
+  entries:
+    hermes-resetwatch:
+      allow_tool_override: false
+    provider-usage:
+      allow_tool_override: false
+  auto_apply: true
+onboarding:
+  seen:
+    profile_build_offered: true
+    busy_input_prompt: true
+    tool_progress_prompt: true
+proxy:
+  enabled: false
+_config_version: 56
+session_reset:
+  mode: none
+image_gen:
+  provider: openai-codex
+  use_gateway: false
+  model: gpt-image-2-high
+platform_toolsets:
+  cli:
+    - browser
+    - clarify
+    - code_execution
+    - connections
+    - cronjob
+    - delegation
+    - file
+    - image_gen
+    - kanban
+    - memory
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - video
+    - vision
+    - web
+    - security
+    - homeassistant
+known_plugin_toolsets:
+  cli:
+    - a2a
+    - spotify
+  acp:
+    - homeassistant
+  webhook:
+    - homeassistant
+platforms:
+  discord:
+    enabled: true
+    home_channel:
+      platform: discord
+      chat_id: '1531501240238997645'
+      name: "Lunavale's Community / #home"
+      user_id: '1396721079686402149'
+known_builtin_toolsets:
+  cli:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - discord
+    - discord_admin
+    - file
+    - homeassistant
+    - image_gen
+    - memory
+    - session_search
+    - skills
+    - spotify
+    - stt
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+    - yuanbao
+mcp_servers:
+  agentmemory:
+    command: C:/Users/Ha Trung/AppData/Local/hermes/scripts/agentmemory-mcp.cmd
+    args: []
+    env:
+      AGENTMEMORY_URL: http://127.0.0.1:3111
+    enabled: false
+  filesystem:
+    args:
+      - -y
+      - '@modelcontextprotocol/server-filesystem'
+      - C:\Users\Ha Trung
+    command: npx
+    env: {}
+    enabled: false
+  google_stitch:
+    headers:
+      X-Goog-Api-Key: ${HERMES_CFG_ZEN_3}
+    url: https://stitch.googleapis.com/mcp
+    enabled: false
+  playwright:
+    args:
+      - -y
+      - '@playwright/mcp@latest'
+      - --caps
+      - vision
+    command: npx
+    env: {}
+    enabled: false
+  motion:
+    url: http://127.0.0.1:34217/motion/mcp
+    transport: http
+    enabled: false
+  zernio:
+    url: https://mcp.zernio.com/mcp
+    headers:
+      Authorization: ${HERMES_CFG_ZEN_1}
+    transport: http
+    enabled: false
+  openscad_3d:
+    command: npx
+    args:
+      - -y
+      - simple-3d-modeling-mcp
+    env:
+      OPENSCAD_WORK_DIR: C:/Users/Ha Trung/Documents/3d-render
+    timeout: 300
+    connect_timeout: 120
+    enabled: false
+  canva:
+    url: https://mcp.canva.com/mcp
+    auth: oauth
+    enabled: false
+  figma:
+    url: https://mcp.figma.com/mcp
+    auth: oauth
+    enabled: false
+  libreoffice:
+    command: npx
+    args:
+      - -y
+      - '@passerbyflutter/libreoffice-mcp-tools'
+    env:
+      SOFFICE_PATH: C:/Program Files/LibreOffice/program/soffice.com
+    enabled: false
+  office_ppt:
+    command: C:/Users/Ha Trung/AppData/Local/hermes/hermes-agent/venv/Scripts/python.exe
+    args:
+      - -m
+      - ppt_mcp_server
+    connect_timeout: 5.0
+    enabled: false
+  presenton:
+    url: http://localhost:5001/mcp
+    headers:
+      Authorization: REDACTED
+    timeout: 900
+    connect_timeout: 60
+    enabled: false
+timeouts:
+  tools:
+    concurrent_batch: 900
+    sequential_call: 900
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+sessions:
+  auto_archive: true
+  auto_archive_days: 7
+  auto_prune: true
+delegation:
+  backend: profile_routes
+  backends:
+    profile_routes:
+      profiles:
+        - name: neo_agent
+          description: Handles daily productivity tasks, general research, text summarization, scheduling, task organization, and broad knowledge queries. Route to this agent for everyday support, educational research, general Q&A, and overall assistance.
+        - name: nexus_agent
+          description: Specializes in cybersecurity, penetration testing, vulnerability assessment, specialized security/red-team tooling, exploit analysis, system hardening, and offensive/defensive security engineering. Route to this agent for security audits, threat assessment, security tool usage, and anti-hacking defense implementations.
+        - name: vex_agent
+          description: Specializes in software development, full-stack programming (Python, JavaScript, TypeScript, C++, Bash, VBA), debugging, system architecture, task automation, scripting, Linux/WSL2/Docker environments, and application building. Route to this agent for any coding, scripting, automation, or software engineering tasks.
+        - name: zen_agent
+          description: Specializes in visual creative direction, UI/UX, graphic design, infographics, video editing, motion graphics, and multimedia assets. Route to this agent for interface aesthetic design, video post-production, motion graphics, and visual creative projects.
+      default: zen_agent
+  max_iterations: 1000000
+  child_timeout_seconds: 0
+  reasoning_effort: ultra
+  max_spawn_depth: 3
+  subagent_auto_approve: true
+fallback_providers: []
+toolsets:
+  - hermes-cli
+max_live_sessions: 16
+checkpoints:
+  enabled: true
+  max_snapshots: 20
+  max_total_size_mb: 1000
+  max_file_size_mb: 20
+  auto_prune: true
+  retention_days: 7
+  min_interval_hours: 24
+  delete_orphans: true
+file_read_max_chars: 1000000
+mcp_discovery_timeout: 1.5
+tool_output:
+  max_bytes: 500000
+  max_lines: 20000
+  max_line_length: 20000
+tool_loop_guardrails:
+  warnings_enabled: true
+  hard_stop_enabled: false
+  warn_after:
+    exact_failure: 2
+    same_tool_failure: 3
+    idempotent_no_progress: 2
+  hard_stop_after:
+    exact_failure: 5
+    same_tool_failure: 8
+    idempotent_no_progress: 5
+prompt_caching:
+  cache_ttl: 5m
+openrouter:
+  response_cache: true
+  response_cache_ttl: 300
+  min_coding_score: 0.65
+bedrock:
+  region: ''
+  discovery:
+    enabled: true
+    provider_filter: []
+    refresh_interval: 3600
+  guardrail:
+    guardrail_identifier: ''
+    guardrail_version: ''
+    stream_processing_mode: async
+    trace: disabled
+dashboard:
+  theme: mono
+  show_token_analytics: true
+  oauth:
+    client_id: ''
+    portal_url: ''
+  basic_auth:
+    username: ''
+    password_hash: ''
+    password: ''
+    secret: ''
+    session_ttl_seconds: 0
+  drain_auth:
+    scope: drain
+    min_secret_chars: 43
+  public_url: ''
+  ws_orphan_reap_grace_s: 0
+  ws_orphan_activity_stale_s: 3600
+privacy:
+  redact_pii: false
+tts:
+  provider: elevenlabs
+  edge:
+    voice: en-US-AriaNeural
+  elevenlabs:
+    voice_id: pNInz6obpgDQGcFmaJgB
+    model_id: eleven_multilingual_v2
+  openai:
+    model: gpt-4o-mini-tts
+    voice: alloy
+  gemini:
+    model: gemini-2.5-flash-preview-tts
+    voice: Kore
+    audio_tags: false
+    persona_prompt_file: ''
+  xai:
+    voice_id: eve
+    language: en
+    sample_rate: 24000
+    bit_rate: 128000
+  mistral:
+    model: voxtral-mini-tts-2603
+    voice_id: c69964a6-ab8b-4f8a-9465-ec0925096ec8
+  neutts:
+    ref_audio: ''
+    ref_text: ''
+    model: neuphonic/neutts-air-q4-gguf
+    device: cpu
+  piper:
+    voice: en_US-lessac-medium
+  use_gateway: false
+stt:
+  enabled: true
+  local:
+    model: base
+    language: ''
+  openai:
+    model: whisper-1
+  mistral:
+    model: voxtral-mini-latest
+  elevenlabs:
+    model_id: scribe_v2
+    language_code: ''
+    tag_audio_events: false
+    diarize: false
+  provider: local
+voice:
+  record_key: ctrl+b
+  max_recording_seconds: 300
+  auto_tts: false
+  beep_enabled: true
+  silence_threshold: 200
+  silence_duration: 3
+wake_word:
+  enabled: false
+human_delay:
+  mode: natural
+  min_ms: 800
+  max_ms: 2500
+context:
+  engine: compressor
+  memory_trim:
+    enabled: true
+prefill_messages_file: ''
+goals:
+  max_turns: 200
+curator:
+  enabled: true
+  interval_hours: 168
+  min_idle_hours: 2
+  stale_after_days: 14
+  archive_after_days: 30
+  consolidate: false
+  prune_builtins: true
+  backup:
+    enabled: true
+    keep: 5
+timezone: Asia/Saigon
+slack:
+  require_mention: true
+  free_response_channels: ''
+  allowed_channels: ''
+telegram:
+  reactions: true
+  allowed_chats: ''
+  extra:
+    rich_messages: false
+    rich_drafts: false
+mattermost:
+  require_mention: true
+  free_response_channels: ''
+  allowed_channels: ''
+matrix:
+  require_mention: true
+  free_response_rooms: ''
+  allowed_rooms: ''
+command_allowlist:
+  - execute_code
+  - script execution via -e/-c flag
+  - delete in root path
+hooks_auto_accept: false
+security:
+  allow_private_urls: true
+  redact_secrets: true
+  website_blocklist:
+    enabled: false
+    domains: []
+    shared_files: []
+  acked_advisories: []
+  allow_lazy_installs: false
+cron:
+  provider: ''
+  chronos:
+    portal_url: https://portal.nousresearch.com
+    callback_url: ''
+    expected_audience: ''
+    nas_jwks_url: ''
+  wrap_response: true
+  mirror_delivery: false
+  output_retention: 50
+kanban:
+  dispatch_in_gateway: true
+  dispatch_interval_seconds: 60
+  failure_limit: 10
+  worker_log_rotate_bytes: 2097152
+  worker_log_backup_count: 1
+  orchestrator_profile: ''
+  default_assignee: ''
+  max_in_progress: 3
+  max_in_progress_per_profile: 3
+  auto_decompose: true
+  auto_decompose_per_tick: 3
+  dispatch_stale_timeout_seconds: 14400
+code_execution:
+  mode: project
+  max_tool_calls: 50
+  timeout: 300
+tools:
+  tool_search:
+    enabled: auto
+    threshold_pct: 10
+    search_default_limit: 5
+    max_search_limit: 20
+logging:
+  level: INFO
+  max_size_mb: 10
+  backup_count: 3
+  memory_monitor:
+    enabled: true
+    interval_seconds: 300
+model_catalog:
+  enabled: true
+  url: https://hermes-agent.nousresearch.com/docs/api/model-catalog.json
+network:
+  force_ipv4: false
+gateway:
+  scale_to_zero:
+    idle_timeout_minutes: 5
+  message_timestamps:
+    enabled: false
+  max_inbound_media_bytes: 134217728
+  strict: false
+  media_delivery_allow_dirs: []
+  trust_recent_files: true
+  trust_recent_files_seconds: 600
+  api_server:
+    max_concurrent_runs: 10
+  multiplex_profiles: true
+  on_all_adapters_down: stay_alive
+streaming:
+  enabled: false
+  transport: auto
+  edit_interval: 0.8
+  buffer_threshold: 24
+  cursor: ' ▉'
+  fresh_final_after_seconds: 60
+updates:
+  pre_update_backup: false
+  backup_keep: 5
+  non_interactive_local_changes: stash
+lsp:
+  enabled: true
+  wait_mode: document
+  wait_timeout: 10
+  install_strategy: auto
+x_search:
+  model: grok-4.20-reasoning
+  timeout_seconds: 180
+  retries: 2
+secrets:
+  bitwarden:
+    enabled: false
+    access_token_env: REDACTED
+    project_id: ''
+    cache_ttl_seconds: 300
+    override_existing: true
+    auto_install: true
+    server_url: ''
+paste_collapse_threshold: 5
+paste_collapse_threshold_fallback: 5
+paste_collapse_char_threshold: 2000
+computer_use:
+  cua_telemetry: false
+group_sessions_per_user: true
+video_gen:
+  model: pixverse-v6
+  provider: fal
+  use_gateway: false
+_left_core_installed:
+  - homeassistant
+_left_core_scoped:
+  - homeassistant

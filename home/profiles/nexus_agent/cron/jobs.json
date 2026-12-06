@@ -1,0 +1,245 @@
+{
+  "jobs": [
+    {
+      "id": "c55f18cd3781",
+      "name": "security-news-digest",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nNHIỆM VỤ: Security news digest (lịch 08:30). Bản tin bảo mật ngắn gọn, chỉ gồm tin MỚI kể từ lượt chạy trước.\n\nFOCUS: major CVEs, notable breaches, and patches relevant to anh's stack.\nFORMAT: Keep to 2-3 bullets with links.\n\nCONTINUITY / DEDUP: Chỉ báo item MỚI; KHÔNG lặp lại CVE/breach/patch đã nêu trong \"## Your previous run's output\". Không có gì mới đáng báo → [SILENT].",
+      "skills": [
+        "obsidian"
+      ],
+      "skill": "obsidian",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 8 * * *",
+        "display": "30 8 * * *"
+      },
+      "schedule_display": "30 8 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 98
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:24.147552+07:00",
+      "next_run_at": "2026-12-07T08:30:00+07:00",
+      "last_run_at": "2026-12-06T17:05:27.946365+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T08:30:00+07:00",
+        "dispatched_at": "2026-12-06T17:03:57.964962+07:00",
+        "lateness_seconds": 30838.0,
+        "kind": "catch_up"
+      },
+      "last_failure": {
+        "at": "2026-12-02T18:55:36.559679+07:00",
+        "detail": "interrupted"
+      },
+      "canonical_completions": [
+        "e050bfdc033f4cf8884b7d5a67e20b41"
+      ],
+      "last_run_silent": false
+    },
+    {
+      "id": "e4eb8fb39ee6",
+      "name": "threat-monitor",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nNHIỆM VỤ: Threat monitor. Script gate đã so CISA KEV catalog với ledger CVE đã alert và CHỈ đánh thức em khi có CVE KEV hoàn toàn mới hoặc KEV cũ sắp đến hạn dueDate (xem '## Script Output').\n\nVIỆC CỦA EM:\n- Đọc kỹ danh sách CVE trong Script Output (KHÔNG tự fetch lại catalog, KHÔNG báo lại CVE cũ không có trong danh sách).\n- Đánh giá mức liên quan thực tế tới stack của anh (Windows laptop, Hermes/Node/Python/Docker/Next.js/FastAPI, các self-hosted services như Firecrawl/Postgres/RabbitMQ).\n- Báo cáo 2-4 gạch đầu dòng kèm hành động vá cụ thể + link.\n- Nếu CVE không liên quan gì stack thì vẫn nêu 1 dòng ngắn + verdict 'không ảnh hưởng'.\n- Chỉ đọc/tham mưu — không tự vá gì.\n\nCONTINUITY / DEDUP: Chỉ báo CVE MỚI có trong Script Output lượt này; TUYỆT ĐỐI KHÔNG báo lại CVE cũ đã alert trong ledger hoặc đã nêu trong \"## Your previous run's output\". Không có CVE mới/đến hạn trong danh sách → [SILENT].",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "kev_gate.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 */4 * * *",
+        "display": "0 */4 * * *"
+      },
+      "schedule_display": "0 */4 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 422
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:27.580287+07:00",
+      "next_run_at": "2026-12-07T08:00:00+07:00",
+      "last_run_at": "2026-12-07T04:45:07.650421+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-07T00:00:00+07:00",
+        "dispatched_at": "2026-12-07T04:44:56.732932+07:00",
+        "lateness_seconds": 17096.7,
+        "kind": "catch_up"
+      },
+      "canonical_completions": [
+        "649386f3a27249dcb299ffe9f565ecd7"
+      ],
+      "last_failure": {
+        "at": "2026-11-29T08:37:48.148140+07:00",
+        "detail": "interrupted"
+      },
+      "last_run_silent": true
+    },
+    {
+      "id": "8147838dd36d",
+      "name": "ai-news",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nNHIỆM VỤ: AI news digest (lịch 09:00). Script Output lists new AI news items from official labs and outlets.\n\nVIỆC CỦA EM: Summarize the 3-5 most important items in Vietnamese, with links.\nFOCUS: model releases, research results, product changes, and industry moves.\nSKIP: promos, sponsored posts, and unrelated ML applications.\nLIMIT: Max 10 lines.\n\nCONTINUITY / DEDUP: Chỉ báo tin MỚI kể từ lượt trước; KHÔNG lặp lại item đã nêu trong \"## Your previous run's output\" hoặc đã đánh dấu đã giao trong Script Output. Không có tin mới đáng báo → [SILENT].",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "base_url": null,
+      "script": "ai_news.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * *",
+        "display": "0 9 * * *"
+      },
+      "schedule_display": "0 9 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 39
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-10-28T21:16:13.611600+07:00",
+      "next_run_at": "2026-12-07T09:00:00+07:00",
+      "last_run_at": "2026-12-06T17:04:48.408153+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-11-28T09:50:20.615393+07:00",
+        "detail": "RuntimeError: HTTP 401: Your authentication token is invalid. Please sign in again."
+      },
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "canonical_completions": [
+        "95567c96b1d04fbb97317217410a9fa0"
+      ],
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T09:00:00+07:00",
+        "dispatched_at": "2026-12-06T17:03:57.964962+07:00",
+        "lateness_seconds": 29038.0,
+        "kind": "catch_up"
+      },
+      "last_run_silent": false
+    },
+    {
+      "id": "9e60d8eb76eb",
+      "name": "ai-x-watch",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nNHIỆM VỤ: AI X watch. Script Output lists new posts from tracked AI accounts (FxTwitter).\n\nVIỆC CỦA EM: Summarize the 3-5 most notable posts in Vietnamese, with links.\nFOCUS: model releases, research, product changes, and statements from lab leaders.\nSKIP: routine engagement/reposts unless notable.\nLIMIT: Max 10 lines.\n\nCONTINUITY / DEDUP: Chỉ báo post MỚI kể từ lượt trước; KHÔNG lặp lại post đã nêu trong \"## Your previous run's output\" hoặc đã đánh dấu đã giao trong Script Output. Không có post mới đáng báo → [SILENT].",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "base_url": null,
+      "script": "ai_x_watch.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 */6 * * *",
+        "display": "0 */6 * * *"
+      },
+      "schedule_display": "0 */6 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 118
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-10-28T21:16:26.741809+07:00",
+      "next_run_at": "2026-12-07T12:00:00+07:00",
+      "last_run_at": "2026-12-07T06:01:22.254669+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-12-04T13:51:56.151702+07:00",
+        "detail": "interrupted"
+      },
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "canonical_completions": [
+        "daa72ebdeff54325a3941bc1b7d6cdc2"
+      ],
+      "last_dispatch": {
+        "scheduled_at": "2026-12-07T06:00:00+07:00",
+        "dispatched_at": "2026-12-07T06:00:10.059834+07:00",
+        "lateness_seconds": 10.1,
+        "kind": "on_time"
+      },
+      "last_run_silent": true
+    }
+  ],
+  "updated_at": "2026-12-07T06:01:22.266348+07:00"
+}

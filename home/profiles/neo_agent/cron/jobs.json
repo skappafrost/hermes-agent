@@ -1,0 +1,657 @@
+{
+  "jobs": [
+    {
+      "id": "2cf57c45f744",
+      "name": "morning-briefing",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nBản tin buổi sáng cho anh — ngắn gọn, dễ hành động:\n1. Chào anh ấm áp bằng tiếng Việt.\n2. Kiểm tra Google Calendar, tóm tắt các sự kiện hôm nay.\n3. Liệt kê reminder/deadline khẩn từ Hermes Memory Vault (nếu truy cập được).\n4. Đề xuất 1 ưu tiên cho ngày hôm nay.",
+      "skills": [
+        "google-workspace",
+        "obsidian"
+      ],
+      "skill": "google-workspace",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * *",
+        "display": "0 7 * * *"
+      },
+      "schedule_display": "0 7 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 95
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:02:54.289178+07:00",
+      "next_run_at": "2026-12-07T07:00:00+07:00",
+      "last_run_at": "2026-12-06T17:05:52.052087+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T07:00:00+07:00",
+        "dispatched_at": "2026-12-06T17:03:56.695531+07:00",
+        "lateness_seconds": 36236.7,
+        "kind": "catch_up"
+      },
+      "canonical_completions": [
+        "bd0b5c0a29ea447a972037a3f34b62df"
+      ],
+      "last_failure": {
+        "at": "2026-11-29T08:37:47.251963+07:00",
+        "detail": "interrupted"
+      },
+      "last_run_silent": false
+    },
+    {
+      "id": "66109038644c",
+      "name": "health-focus-ping",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nNhắn anh một lời nhắc sức khỏe & tập trung thật ngắn (tối đa 1-2 câu). Mỗi lần chọn một nội dung khác nhau: ngồi đúng tư thế, uống nước, nghỉ mắt, hoặc đi lại vài bước. Đừng lặp lại lời nhắc lượt trước.",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 9,14,20 * * *",
+        "display": "30 9,14,20 * * *"
+      },
+      "schedule_display": "30 9,14,20 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 340
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:02.866303+07:00",
+      "next_run_at": "2026-12-07T09:30:00+07:00",
+      "last_run_at": "2026-12-06T20:31:05.590034+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T20:30:00+07:00",
+        "dispatched_at": "2026-12-06T20:30:53.661801+07:00",
+        "lateness_seconds": 53.7,
+        "kind": "on_time"
+      },
+      "canonical_completions": [
+        "b0638c488707426ebccba8f965b1ea47"
+      ],
+      "last_failure": {
+        "at": "2026-11-27T20:31:17.025104+07:00",
+        "detail": "RuntimeError: HTTP 401: Your authentication token is invalid. Please sign in again."
+      },
+      "last_run_silent": false
+    },
+    {
+      "id": "7ee297386443",
+      "name": "evening-triage",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nTổng kết buổi tối cho anh lúc 21:30 — ngắn gọn, điềm tĩnh:\n1. Tóm tắt email mới/chưa đọc đáng chú ý.\n2. Liệt kê các sự kiện lịch ngày mai.\n3. Đề xuất 1-2 việc nên ưu tiên.",
+      "skills": [
+        "google-workspace",
+        "obsidian"
+      ],
+      "skill": "google-workspace",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "evening_reported.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 21 * * *",
+        "display": "30 21 * * *"
+      },
+      "schedule_display": "30 21 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 94
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:06.345371+07:00",
+      "next_run_at": "2026-12-07T21:30:00+07:00",
+      "last_run_at": "2026-12-06T21:31:36.012917+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T21:30:00+07:00",
+        "dispatched_at": "2026-12-06T21:30:53.654517+07:00",
+        "lateness_seconds": 53.7,
+        "kind": "on_time"
+      },
+      "last_failure": {
+        "at": "2026-11-27T21:31:10.702569+07:00",
+        "detail": "RuntimeError: HTTP 401: Your authentication token is invalid. Please sign in again."
+      },
+      "canonical_completions": [
+        "2ddfb87e27a6406cbf226a6f488d3c12"
+      ],
+      "last_run_silent": false
+    },
+    {
+      "id": "95de88961b88",
+      "name": "important-mail-monitor",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nKiểm tra email mới quan trọng từ TẤT CẢ tài khoản Gmail đã watch:\n- hatrung0411@gmail.com (backend: himalaya IMAP, acct=gmail)\n- skappafrost@gmail.com (alias skap), superhvt0411@gmail.com (alias star), superkappa0411@gmail.com (alias kappa) — backend OAuth\n\nQUI TẮC BẮT BUỘC:\n- Chỉ xử lý đúng các email liệt kê trong ## Script Output — mail_gate đã chấm điểm urgency 0-100, tự loại noise, giữ mail đêm (quiet hours 23:00-07:00 chỉ wake score>=60), và dedup mail forward trùng giữa các account. KHÔNG tự quét lại inbox.\n- Mỗi dòng: [acct=<alias>] (score X/100) UID=... | MID=... | sender | subject | date | UNREAD/read + tag [RE-ALERT >48h unread] / [HELD overnight] / [📎 attachment] / [xN same thread]. Đọc nội dung bằng lệnh \"read:\" bên dưới từng email. Đọc read-only.\n- Nếu output chỉ có dòng \"📬 Daily digest ...\" (digest_only) — chỉ relay tóm tắt đó gọn gàng cho anh, không làm gì thêm.\n- Báo cáo gọn: [tài khoản] | người gửi | chủ đề | việc cần làm + deadline nếu có.\n\nHỌC TỪ PHẢN HỒI (1.3): khi anh nói mail nào là spam/rác → mark noise để gate học theo sender:\n  python \"C:/Users/Ha Trung/AppData/Local/hermes/profiles/neo_agent/scripts/mail_gate.py\" mark --account <acct> \"<MID nguyên văn sau MID=>\" noise\nMail thật sự quan trọng → mark ... important (sender được ưu tiên vĩnh viễn). MID có thể chứa dấu cách — bọc trong ngoặc kép.\n\nTỰ ĐỘNG CALENDAR (3.1): nếu mail có ngày/giờ cụ thể (deadline nộp, buổi họp, lịch thi), ĐỪNG tự tạo — đề xuất cho anh dòng lệnh:\n  python \"C:/Users/Ha Trung/AppData/Local/hermes/profiles/neo_agent/skills/productivity/google-workspace/scripts/google_api.py\" --account <acct> calendar create --summary \"...\" --start <ISO8601+tz> --end <ISO8601+tz>\nchờ anh xác nhận mới chạy.\n\nChỉ đọc — không gửi/archive/xóa mail. Nếu Script Output báo \"inbox unreadable\" thì hướng dẫn anh fix.\n\nREACTIONS (v3.1): nếu Script Output có dòng 'react-noise:<code>' hoặc 'react-important:<code>', nhắc anh cuối báo cáo: 'Thả ✅ để đánh dấu QUAN TRỌNG, ❌ để mute sender cho <code> — hoặc nhắn em mark <MID> noise/important cũng được.' System tự xử lý reaction, ĐỪNG tự đánh dấu help.",
+      "skills": [
+        "google-workspace",
+        "email-inbox-triage"
+      ],
+      "skill": "google-workspace",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "mail_gate.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "*/30 * * * *",
+        "display": "*/30 * * * *"
+      },
+      "schedule_display": "*/30 * * * *",
+      "repeat": {
+        "times": null,
+        "completed": 3246
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T14:47:38.924825+07:00",
+      "next_run_at": "2026-12-07T07:00:00+07:00",
+      "last_run_at": "2026-12-07T06:32:02.274066+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-07T06:30:00+07:00",
+        "dispatched_at": "2026-12-07T06:30:09.236276+07:00",
+        "lateness_seconds": 9.2,
+        "kind": "on_time"
+      },
+      "canonical_completions": [
+        "2e4cbb44840e464e8ec3649d8cd678d0"
+      ],
+      "last_failure": {
+        "at": "2026-12-05T14:21:38.248030+07:00",
+        "detail": "interrupted"
+      },
+      "last_run_silent": true
+    },
+    {
+      "id": "173f0d2fa99e",
+      "name": "Nhắc học Toán T2",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nGửi lời nhắc nhở cho Skappa: 'Anh ơi, 30 phút nữa là đến giờ học Toán rồi nè! (18h45 → 20h15). Nhớ chuẩn bị bài và sách vở nha~ 📐'",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 18 * * 1",
+        "display": "every monday at 18:15"
+      },
+      "schedule_display": "every monday at 18:15",
+      "repeat": {
+        "times": null,
+        "completed": 12
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-09-07T18:35:36.137322+07:00",
+      "next_run_at": "2026-12-07T18:15:00+07:00",
+      "last_run_at": "2026-11-30T18:17:32.566924+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-11-30T18:15:00+07:00",
+        "dispatched_at": "2026-11-30T18:15:33.612469+07:00",
+        "lateness_seconds": 33.6,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "a9701051b0c045f6897689c3a66278ed"
+      ]
+    },
+    {
+      "id": "9ca460afdb25",
+      "name": "Nhắc học Văn T5",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nGửi lời nhắc nhở cho Skappa: 'Anh ơi, 30 phút nữa là đến giờ học Văn rồi nè! (17h30 → 19h30). Nhớ chuẩn bị bài tập và sách vở nha~ ✍️'",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 17 * * 4",
+        "display": "every thursday at 17:00"
+      },
+      "schedule_display": "every thursday at 17:00",
+      "repeat": {
+        "times": null,
+        "completed": 13
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-09-07T18:35:44.993564+07:00",
+      "next_run_at": "2026-12-10T17:00:00+07:00",
+      "last_run_at": "2026-12-03T20:21:18.660458+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-03T17:00:00+07:00",
+        "dispatched_at": "2026-12-03T20:18:46.336547+07:00",
+        "lateness_seconds": 11926.3,
+        "kind": "catch_up"
+      },
+      "fire_claim": null,
+      "drift_alerted": true,
+      "canonical_completions": [
+        "b295fdff3c074694aeae468c9f6b8ad3"
+      ],
+      "last_failure": {
+        "at": "2026-11-26T17:01:13.409572+07:00",
+        "detail": "RuntimeError: HTTP 401: Your authentication token is invalid. Please sign in again."
+      },
+      "last_run_silent": false
+    },
+    {
+      "id": "63e9520bc4df",
+      "name": "Nhắc học Văn T7 sáng",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nGửi lời nhắc nhở cho Skappa: 'Anh ơi, 30 phút nữa là đến giờ học Văn sáng rồi nè! (9h → 11h). Nhớ chuẩn bị bài tập nha~ ✍️'",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 8 * * 6",
+        "display": "every saturday at 8:30"
+      },
+      "schedule_display": "every saturday at 8:30",
+      "repeat": {
+        "times": null,
+        "completed": 13
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-09-07T18:35:55.343531+07:00",
+      "next_run_at": "2026-12-12T08:30:00+07:00",
+      "last_run_at": "2026-12-05T08:30:33.484683+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-05T08:30:00+07:00",
+        "dispatched_at": "2026-12-05T08:30:18.985893+07:00",
+        "lateness_seconds": 19.0,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "a0b3fd3cbe654fb39f600c9d3a9b9ad8"
+      ],
+      "last_run_silent": false
+    },
+    {
+      "id": "fb65e1a60bf5",
+      "name": "Nhắc học Toán T7 chiều",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nGửi lời nhắc nhở cho Skappa: 'Anh ơi, 30 phút nữa là đến giờ học Toán chiều rồi nè! (15h30 → 17h). Nhớ chuẩn bị bài tập nha~ 📐'",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 15 * * 6",
+        "display": "every saturday at 15:00"
+      },
+      "schedule_display": "every saturday at 15:00",
+      "repeat": {
+        "times": null,
+        "completed": 13
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-09-07T18:36:01.092185+07:00",
+      "next_run_at": "2026-12-12T15:00:00+07:00",
+      "last_run_at": "2026-12-05T15:00:36.345439+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-05T15:00:00+07:00",
+        "dispatched_at": "2026-12-05T15:00:22.057049+07:00",
+        "lateness_seconds": 22.1,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "f02824c87f324ad4b9a54e9644d26ab9"
+      ],
+      "last_run_silent": false
+    },
+    {
+      "id": "4ade74ff332d",
+      "name": "Nhắc đóng tiền Văn",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nĐọc file G:\\My Drive\\Hermes Memory\\Neo Vault\\học-phí-học-thêm-2026-2027.md để biết Văn đã đóng đến tháng nào và đang nợ gì. Rồi gửi lời nhắc cho Skappa bằng tiếng Việt, thân thiện, ngắn gọn 2-4 câu: \"Anh ơi, hôm nay mùng 1 rồi — nhớ đóng tiền học Văn 600.000đ nha! Nếu có tháng trước chưa đóng thì cộng dồn vào luôn nha.\" Không hỏi lại, không giải thích dài, không dùng bảng markdown phức tạp.",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 1 * *",
+        "display": "0 9 1 * *"
+      },
+      "schedule_display": "0 9 1 * *",
+      "repeat": {
+        "times": null,
+        "completed": 3
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-09-07T18:36:08.026875+07:00",
+      "next_run_at": "2027-01-01T09:00:00+07:00",
+      "last_run_at": "2026-12-01T09:01:46.466318+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-01T09:00:00+07:00",
+        "dispatched_at": "2026-12-01T09:00:47.862019+07:00",
+        "lateness_seconds": 47.9,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "1344b55fbad74a7c859ad8d1f642782a"
+      ]
+    },
+    {
+      "id": "c3766a23a0c3",
+      "name": "Nhắc đóng tiền Toán",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nĐọc file G:\\My Drive\\Hermes Memory\\Neo Vault\\học-phí-học-thêm-2026-2027.md để biết tháng nào đã đóng và đang nợ gì. Rồi gửi lời nhắc cho Skappa bằng tiếng Việt, thân thiện, ngắn gọn 2-4 câu: \"Anh ơi, ngày mai hết tháng rồi — nhớ đóng tiền học thêm cuối tháng nha! Toán 800.000đ (tiền này đã tính luôn cho em trai anh) và Lý 600.000đ. Môn nào tháng trước chưa đóng thì cộng dồn vào số tiền tháng này luôn nha.\" Không hỏi lại, không giải thích dài, không dùng bảng markdown phức tạp.",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 28 * *",
+        "display": "0 9 28 * *"
+      },
+      "schedule_display": "0 9 28 * *",
+      "repeat": {
+        "times": null,
+        "completed": 3
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-09-07T18:36:17.514187+07:00",
+      "next_run_at": "2026-12-28T09:00:00+07:00",
+      "last_run_at": "2026-11-28T09:50:18.670422+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-11-28T09:00:00+07:00",
+        "dispatched_at": "2026-11-28T09:48:49.795020+07:00",
+        "lateness_seconds": 2929.8,
+        "kind": "late"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "b84b40f40233479787cb7440d8b8ccb7"
+      ]
+    },
+    {
+      "id": "deabe2ee0047",
+      "name": "weekly-review",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nChủ nhật 19:30: tổng kết tuần cho anh (tiếng Việt, tối đa 12 dòng):\n1. Đọc Google Calendar tuần này và tuần sau, tóm tắt các mốc quan trọng.\n2. Nêu các việc còn treo cần hành động từ email/lịch.\n3. Đọc ghi chú Obsidian trong Hermes Memory Vault: tìm 3 việc đã xong và 3 việc còn dở.\n4. Đề xuất 3 ưu tiên cho tuần tới — ngắn gọn, thực tế.",
+      "skills": [
+        "google-workspace",
+        "obsidian"
+      ],
+      "skill": "google-workspace",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 19 * * 0",
+        "display": "30 19 * * 0"
+      },
+      "schedule_display": "30 19 * * 0",
+      "repeat": {
+        "times": null,
+        "completed": 6
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-10-28T21:16:00.268083+07:00",
+      "next_run_at": "2026-12-13T19:30:00+07:00",
+      "last_run_at": "2026-12-06T19:44:21.333982+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T19:30:00+07:00",
+        "dispatched_at": "2026-12-06T19:30:53.683946+07:00",
+        "lateness_seconds": 53.7,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "90592910ec5e4f9fbc08c47cf289d68e"
+      ],
+      "last_run_silent": false
+    }
+  ],
+  "updated_at": "2026-12-07T06:32:02.278177+07:00"
+}

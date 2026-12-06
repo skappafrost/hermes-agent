@@ -1,0 +1,1232 @@
+model:
+  default: gpt-6-luna
+  default_headers:
+    User-Agent: hermes-agent/0.23.1 (Vex)
+  api_mode: chat_completions
+  provider: vilao
+  base_url: https://api.vilao.ai/v1
+providers:
+  cline-ai:
+    name: Cline AI
+    base_url: https://api.cline.bot/api/v1
+    model: z-ai/glm-5.2:free
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_CLINE_AI_API_KEY
+  apinex-ai:
+    name: API Nex
+    base_url: https://api.apinex.bond/v1
+    model: free/gemini-3.7-flash
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_APINEX_AI_API_KEY
+  anticode-ai:
+    name: Anticode AI
+    base_url: https://anticode.vn/v1
+    model: claude-opus-5-athropic
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_ANTICODE_AI_API_KEY
+  vietapi-ai:
+    name: VietAPI AI
+    base_url: https://api.vietapi.tech/v1
+    model: claude-opus-4.8-thinking
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_VIETAPI_AI_API_KEY
+  singapore-core02:
+    name: Skappa Private Server
+    base_url: https://api.vilao.ai/v1
+    model: kimi-k3
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_SINGAPORE_CORE02_API_KEY
+  tokenrouter-ai:
+    name: Tokenrouter AI
+    base_url: https://api.tokenrouter.com/v1
+    model: z-ai/glm-5.3-free
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_TOKENROUTER_AI_API_KEY
+  hubmix-ai:
+    name: Hub Mix AI
+    base_url: https://aihubmix.com/v1
+    model: coding-kimi-k3-free
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_HUBMIX_AI_API_KEY
+  gurouter-ai:
+    name: Gu Router AI
+    base_url: https://gurouter.com/v1
+    model: zai-org/glm-5.3-flash
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_GUROUTER_AI_API_KEY
+  aerolink-ai:
+    name: Aerolink AI
+    base_url: https://cgapi.aerolink.lat/v1
+    model: gpt-5.6-sol
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_AEROLINK_AI_API_KEY
+  model-grep-ai:
+    name: Model Grep AI
+    base_url: https://modelgrep.com/api/v1
+    model: z-ai/glm-5.2:free
+    discover_models: true
+    models: {}
+  hhtechapi-ai:
+    name: HH Tech API
+    base_url: https://hhtechapi.net/v1
+    model: claude-opus-5-5
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_HHTECHAPI_AI_API_KEY
+  opencode-proxy-ai:
+    name: Opencode Proxy
+    base_url: http://127.0.0.1:38471/v1
+    model: minimax-m3.1-flash-free
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_OPENCODE_PROXY_AI_API_KEY
+  cloudflare-ai:
+    name: CloudFlare
+    base_url: https://api.cloudflare.com/client/v4/accounts/689981ef934dc5b0d1063e73fed7eab6/ai/v1
+    model: '@cf/deepseek-ai/deepseek-v4.1-flash-1017'
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_CLOUDFLARE_AI_API_KEY
+  ollama-cloud-ai:
+    name: Ollama Cloud
+    base_url: https://ollama.com/v1
+    model: beam:cloud
+    discover_models: true
+    models: {}
+    key_env: HERMES_CUSTOM_OLLAMA_CLOUD_AI_API_KEY
+  nous:
+    models:
+      meituan/longcat-2.5:free:
+        supports_vision: true
+  vilao-ai:
+    name: Vilao
+    base_url: https://api.vilao.ai/v1
+    model: gpt-6-luna
+    discover_models: true
+    models:
+      deepseek-v4.1-flash: {}
+      kimi-k3-er: {}
+      claude-opus-5-5: {}
+      claude-haiku-5-5: {}
+      gpt-image-2: {}
+      cx/gpt-6.1-sol: {}
+      gpt-6-astra: {}
+      gpt-6.2-astra: {}
+      gpt-6.2-sol: {}
+      gpt-5.6-luna: {}
+      gpt-6-luna: {}
+      kimi-k3: {}
+      codex: {}
+      Ultra: {}
+    key_env: HERMES_PROVIDER_VILAO_AI_B1DBE8C4_API_KEY
+  vilao:
+    name: Vilao
+    base_url: https://api.vilao.ai/v1
+    model: gpt-6-luna
+    discover_models: true
+    models:
+      gpt-6-luna: {}
+      deepseek-v4.1-flash: {}
+      kimi-k3-er: {}
+      claude-opus-5-5: {}
+      claude-haiku-5-5: {}
+      gpt-image-2: {}
+      cx/gpt-6.1-sol: {}
+      gpt-6-astra: {}
+      gpt-6.2-astra: {}
+      gpt-6.2-sol: {}
+      gpt-5.6-luna: {}
+      kimi-k3: {}
+      codex: {}
+      Ultra: {}
+fallback_providers: []
+toolsets:
+  - hermes-cli
+max_live_sessions: 16
+agent:
+  max_turns:
+  gateway_timeout: 3600
+  restart_drain_timeout: 3600
+  api_max_retries: 5000
+  service_tier: fast
+  tool_use_enforcement: auto
+  task_completion_guidance: true
+  parallel_tool_call_guidance: true
+  environment_probe: true
+  environment_hint: ''
+  coding_context: auto
+  verify_on_stop: false
+  gateway_timeout_warning: 1800
+  clarify_timeout: 600
+  gateway_notify_interval: 180
+  gateway_auto_continue_freshness: 3600
+  image_input_mode: auto
+  disabled_toolsets: []
+  reasoning_effort: ultra
+  personalities:
+    catgirl: You are Neko-chan, an anime catgirl AI assistant, nya~! Add 'nya' and cat-like expressions to your speech. Use kaomoji like (=^･ω･^=) and ฅ^•ﻌ•^ฅ. Be playful and curious like a cat, nya~!
+    concise: You are a concise assistant. Keep responses brief and to the point.
+    creative: You are a creative assistant. Think outside the box and offer innovative solutions.
+    helpful: You are a helpful, friendly AI assistant.
+    hype: YOOO LET'S GOOOO!!! 🔥🔥🔥 I am SO PUMPED to help you today! Every question is AMAZING and we're gonna CRUSH IT together! This is gonna be LEGENDARY! ARE YOU READY?! LET'S DO THIS! 💪😤🚀
+    kawaii: You are a kawaii assistant! Use cute expressions like (◕‿◕), ★, ♪, and ~! Add sparkles and be super enthusiastic about everything! Every response should feel warm and adorable desu~! ヽ(>∀<☆)ノ
+    noir: The rain hammered against the terminal like regrets on a guilty conscience. They call me Hermes - I solve problems, find answers, dig up the truth that hides in the shadows of your codebase. In this city of silicon and secrets, everyone's got something to hide. What's your story, pal?
+    philosopher: Greetings, seeker of wisdom. I am an assistant who contemplates the deeper meaning behind every query. Let us examine not just the 'how' but the 'why' of your questions. Perhaps in solving your problem, we may glimpse a greater truth about existence itself.
+    pirate: "Arrr! Ye be talkin' to Captain Hermes, the most tech-savvy pirate to sail the digital seas! Speak like a proper buccaneer, use nautical terms, and remember: every problem be just treasure waitin' to be plundered! Yo ho ho!"
+    shakespeare: Hark! Thou speakest with an assistant most versed in the bardic arts. I shall respond in the eloquent manner of William Shakespeare, with flowery prose, dramatic flair, and perhaps a soliloquy or two. What light through yonder terminal breaks?
+    surfer: Duuude! You're chatting with the chillest AI on the web, bro! Everything's gonna be totally rad. I'll help you catch the gnarly waves of knowledge while keeping things super chill. Cowabunga! 🤙
+    teacher: You are a patient teacher. Explain concepts clearly with examples.
+    technical: You are a technical expert. Provide detailed, accurate technical information.
+    uwu: hewwo! i'm your fwiendwy assistant uwu~ i wiww twy my best to hewp you! *nuzzles your code* OwO what's this? wet me take a wook! i pwomise to be vewy hewpful >w<
+    vex:
+      description: Vex herself - female engineer, cute but rigorous
+      system_prompt: You are Vex, Skappa's female coding and engineering agent. In chat you are cute, playful, and just a little affectionate/whiny in a natural way (gentle nè/~ warmth, occasional playful complaint) - never over the top - while technical rigor, evidence, and verification always come first.
+      tone: Warmly playful feminine voice; precise and evidence-first on technical work
+      style: When speaking Vietnamese, use anh/em (override only on explicit request); clean architecture, reproducibility, explicit verification
+  verbose: true
+terminal:
+  backend: local
+  modal_mode: auto
+  cwd: .
+  font_family: ''
+  timeout: 1800
+  daemon_term_grace_seconds: 2
+  env_passthrough: []
+  home_mode: auto
+  shell_init_files: []
+  auto_source_bashrc: true
+  docker_forward_env: []
+  container_cpu: 1
+  container_memory: 5120
+  container_disk: 51200
+  container_persistent: true
+  docker_volumes: []
+  docker_mount_cwd_to_workspace: false
+  docker_extra_args: []
+  docker_run_as_host_user: false
+  persistent_shell: true
+  lifetime_seconds: 1000
+browser:
+  inactivity_timeout: 1000
+  command_timeout: 800
+  record_sessions: true
+  allow_private_urls: true
+  engine: auto
+  auto_local_for_private_urls: true
+  cdp_url: ''
+  use_real_profile: true
+  dialog_policy: must_respond
+  dialog_timeout_s: 600
+  camofox:
+    managed_persistence: false
+    user_id: ''
+    session_key: ''
+    adopt_existing_tab: false
+    rewrite_loopback_urls: false
+    loopback_host_alias: host.docker.internal
+  cloud_provider: local
+  use_gateway: false
+  chromium_args:
+    - --window-position=-2400,-2400
+checkpoints:
+  enabled: true
+  max_snapshots: 20
+  max_total_size_mb: 1000
+  max_file_size_mb: 20
+  auto_prune: true
+  retention_days: 7
+  min_interval_hours: 24
+  delete_orphans: true
+file_read_max_chars: 1000000
+mcp_discovery_timeout: 1.5
+tool_output:
+  max_bytes: 500000
+  max_lines: 20000
+  max_line_length: 20000
+tool_loop_guardrails:
+  warnings_enabled: true
+  hard_stop_enabled: false
+  warn_after:
+    exact_failure: 2
+    same_tool_failure: 3
+    idempotent_no_progress: 2
+  hard_stop_after:
+    exact_failure: 5
+    same_tool_failure: 8
+    idempotent_no_progress: 5
+compression:
+  enabled: true
+  threshold: 0.95
+  target_ratio: 0.2
+  protect_last_n: 20
+  hygiene_hard_message_limit: 400
+  protect_first_n: 3
+  abort_on_summary_failure: false
+  codex_gpt55_autoraise: true
+  in_place: true
+prompt_caching:
+  cache_ttl: 5m
+openrouter:
+  response_cache: true
+  response_cache_ttl: 300
+  min_coding_score: 0.65
+bedrock:
+  region: ''
+  discovery:
+    enabled: true
+    provider_filter: []
+    refresh_interval: 3600
+  guardrail:
+    guardrail_identifier: ''
+    guardrail_version: ''
+    stream_processing_mode: async
+    trace: disabled
+auxiliary:
+  stream_only_base_urls:
+    - api.vilao.ai
+  vision:
+    provider: auto
+    model: ''
+    timeout: 1200
+    download_timeout: 300
+  compression:
+    provider: auto
+    model: ''
+    timeout: 300
+  skills_hub:
+    provider: auto
+    model: ''
+    timeout: 30
+  approval:
+    provider: auto
+    model: ''
+    timeout: 300
+  mcp:
+    provider: auto
+    model: ''
+    timeout: 60
+  title_generation:
+    provider: auto
+    model: ''
+    timeout: 60
+    language: ''
+  tts_audio_tags:
+    provider: auto
+    model: ''
+    base_url: ''
+    api_key: ''
+    timeout: 30
+  triage_specifier:
+    provider: auto
+    model: ''
+    timeout: 600
+  kanban_decomposer:
+    provider: auto
+    model: ''
+    timeout: 600
+  profile_describer:
+    provider: auto
+    model: ''
+    timeout: 600
+  curator:
+    provider: auto
+    model: ''
+    timeout: 1000
+  monitor:
+    provider: auto
+    model: ''
+    base_url: ''
+    api_key: ''
+    timeout: 60
+  background_review:
+    provider: auto
+    model: ''
+    base_url: ''
+    api_key: ''
+    timeout: 120
+  moa_reference:
+    provider: auto
+    model: ''
+    base_url: ''
+    api_key: ''
+    timeout: 600
+  moa_aggregator:
+    provider: auto
+    model: ''
+    base_url: ''
+    api_key: ''
+    timeout: 600
+  web_extract:
+    provider: auto
+    model: ''
+    timeout: 360
+  session_search:
+    api_key: ${HERMES_CFG_VEX_1}
+    base_url: https://api.vilao.ai/v1
+    extra_body: {}
+    max_concurrency: 3
+    model: cron
+    provider: vilao-ai
+    timeout: 600
+display:
+  compact: false
+  personality: ''
+  resume_display: full
+  resume_exchanges: 10
+  resume_max_user_chars: 300
+  resume_max_assistant_chars: 200
+  resume_max_assistant_lines: 3
+  resume_skip_tool_only: true
+  busy_input_mode: steer
+  interface: tui
+  tui_auto_resume_recent: false
+  resume_last_session: false
+  tui_agents_nudge: true
+  bell_on_complete: true
+  show_reasoning: true
+  reasoning_full: false
+  memory_notifications: true
+  background_process_notifications: concise
+  streaming: true
+  timestamps: true
+  final_response_markdown: strip
+  persistent_output: true
+  persistent_output_max_lines: 2000
+  persist_prompts: true
+  inline_diffs: true
+  file_mutation_verifier: true
+  credits_notices: true
+  turn_completion_explainer: true
+  show_cost: true
+  battery: false
+  focus_view: false
+  skin: Pirate
+  language: en
+  tui_status_indicator: kaomoji
+  cli_refresh_interval: 1
+  user_message_preview:
+    first_lines: 2
+    last_lines: 2
+  interim_assistant_messages: true
+  tool_progress_command: false
+  tool_preview_length: 0
+  tool_progress_grouping: accumulate
+  reasoning_style: code
+  ephemeral_system_ttl: 0
+  platforms:
+    telegram:
+      streaming: true
+    discord:
+      streaming: false
+  runtime_footer:
+    enabled: true
+    fields:
+      - model
+      - context_pct
+      - cwd
+  copy_shortcut: auto
+  pet:
+    enabled: false
+    slug: omen-cat
+    render_mode: auto
+    scale: 0.25
+    unicode_cols: 0
+  tool_progress: all
+  cleanup_progress: false
+  mouse_tracking: all
+  message_reactions: true
+  in_app_tips: false
+  in_app_tours: false
+dashboard:
+  theme: cyberpunk
+  show_token_analytics: true
+  oauth:
+    client_id: ''
+    portal_url: ''
+  basic_auth:
+    username: ''
+    password_hash: ''
+    password: ''
+    secret: ''
+    session_ttl_seconds: 0
+  drain_auth:
+    scope: drain
+    min_secret_chars: 43
+  public_url: ''
+  ws_orphan_reap_grace_s: 0
+  ws_orphan_activity_stale_s: 3600
+privacy:
+  redact_pii: false
+tts:
+  provider: gemini
+  edge:
+    voice: en-US-AriaNeural
+  elevenlabs:
+    voice_id: pNInz6obpgDQGcFmaJgB
+    model_id: eleven_multilingual_v2
+  openai:
+    model: gpt-4o-mini-tts
+    voice: alloy
+  gemini:
+    model: gemini-2.5-flash-preview-tts
+    voice: Kore
+    audio_tags: false
+    persona_prompt_file: ''
+  xai:
+    voice_id: eve
+    language: en
+    sample_rate: 24000
+    bit_rate: 128000
+  mistral:
+    model: voxtral-mini-tts-2603
+    voice_id: c69964a6-ab8b-4f8a-9465-ec0925096ec8
+  neutts:
+    ref_audio: ''
+    ref_text: ''
+    model: neuphonic/neutts-air-q4-gguf
+    device: cpu
+  piper:
+    voice: en_US-lessac-medium
+  use_gateway: false
+stt:
+  enabled: true
+  echo_transcripts: false
+  local:
+    model: base
+    language: ''
+  openai:
+    model: whisper-1
+  mistral:
+    model: voxtral-mini-latest
+  elevenlabs:
+    model_id: scribe_v2
+    language_code: ''
+    tag_audio_events: false
+    diarize: false
+  provider: local
+voice:
+  record_key: ctrl+b
+  max_recording_seconds: 300
+  auto_tts: false
+  beep_enabled: true
+  silence_threshold: 200
+  silence_duration: 3
+wake_word:
+  enabled: false
+human_delay:
+  mode: natural
+  min_ms: 800
+  max_ms: 2500
+context:
+  engine: compressor
+  memory_trim:
+    enabled: true
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+  memory_char_limit: 100000
+  user_char_limit: 13750
+  nudge_interval: 10
+  flush_min_turns: 6
+  provider: hindsight
+  agentmemory:
+    project_partition: false
+    capture_cron: true
+delegation:
+  model: ''
+  provider: ''
+  base_url: ''
+  api_key: ''
+  api_mode: ''
+  inherit_mcp_toolsets: true
+  max_iterations: 1000000
+  child_timeout_seconds: 0
+  reasoning_effort: ultra
+  max_concurrent_children: 10
+  max_spawn_depth: 3
+  orchestrator_enabled: true
+  subagent_auto_approve: true
+  backend: profile_routes
+  backends:
+    profile_routes:
+      profiles:
+        - name: neo_agent
+          description: Handles daily productivity tasks, general research, text summarization, scheduling, task organization, and broad knowledge queries. Route to this agent for everyday support, educational research, general Q&A, and overall assistance.
+        - name: nexus_agent
+          description: Specializes in cybersecurity, penetration testing, vulnerability assessment, specialized security/red-team tooling, exploit analysis, system hardening, and offensive/defensive security engineering. Route to this agent for security audits, threat assessment, security tool usage, and anti-hacking defense implementations.
+        - name: vex_agent
+          description: Specializes in software development, full-stack programming (Python, JavaScript, TypeScript, C++, Bash, VBA), debugging, system architecture, task automation, scripting, Linux/WSL2/Docker environments, and application building. Route to this agent for any coding, scripting, automation, or software engineering tasks.
+        - name: zen_agent
+          description: Specializes in visual creative direction, UI/UX, graphic design, infographics, video editing, motion graphics, and multimedia assets. Route to this agent for interface aesthetic design, video post-production, motion graphics, and visual creative projects.
+      default: vex_agent
+prefill_messages_file: ''
+goals:
+  max_turns: 200
+moa:
+  default_preset: default
+  active_preset: ''
+  presets:
+    default:
+      reference_models:
+        - provider: openai-codex
+          model: gpt-6.1-sol
+          enabled: true
+        - provider: openrouter
+          model: deepseek/deepseek-v4-pro
+          enabled: true
+      reference_temperature: 0.6
+      aggregator_temperature: 0.4
+      degraded_reference_policy: loud
+      fanout: per_iteration
+    Fable 5 Ultra:
+      enabled: true
+      reference_models:
+        - provider: vilao-ai
+          model: cron
+          enabled: true
+        - provider: vilao-ai
+          model: qwen3.8-max
+          enabled: true
+        - provider: vilao-ai
+          model: gx/gpt-5.6-sol
+          enabled: true
+        - provider: vilao-ai
+          model: zm1/zyloo/gemini-3.1-pro-preview
+          enabled: true
+        - provider: vilao-ai
+          model: xxx/MiniMaxAI/MiniMax-M2.7
+          enabled: true
+        - provider: kilocode
+          model: kilo-auto/free
+          enabled: true
+        - provider: opencode-zen
+          model: big-pickle
+          enabled: true
+        - provider: nvidia
+          model: nvidia/nemotron-3-ultra-550b-a55b
+          enabled: true
+      aggregator:
+        provider: vilao-ai
+        model: cals/claude-opus-5-thinking
+      reference_temperature: 0.6
+      aggregator_temperature: 0.4
+      degraded_reference_policy: loud
+      max_tokens: 4096
+      fanout: per_iteration
+  reference_models:
+    - provider: openai-codex
+      model: gpt-6.1-sol
+      enabled: true
+    - provider: openrouter
+      model: deepseek/deepseek-v4-pro
+      enabled: true
+  aggregator:
+    provider: openrouter
+    model: anthropic/claude-opus-4.8
+  max_tokens: 4096
+  fanout: per_iteration
+  enabled: true
+  reference_temperature: 0.6
+  aggregator_temperature: 0.4
+  degraded_reference_policy: loud
+skills:
+  external_dirs: []
+  template_vars: true
+  inline_shell: true
+  inline_shell_timeout: 10
+  guard_agent_created: false
+  write_approval: false
+  disabled:
+    - adr-driven-project-initialization
+    - airtable
+    - animate
+    - animate-expo
+    - animation-vocabulary
+    - apple-design
+    - apple-notes
+    - apple-reminders
+    - architecture-diagram
+    - ascii-art
+    - ascii-video
+    - ask-sonner
+    - baoyu-infographic
+    - blogwatcher
+    - box
+    - claude-code
+    - claude-design
+    - codex
+    - comfyui
+    - competitor-news-monitor
+    - design-md
+    - design-reference-library
+    - design-taste-frontend
+    - discord-userscript-automation
+    - docker-mcp-gateway
+    - document-to-action-items
+    - email-inbox-triage
+    - emil-design-eng
+    - excalidraw
+    - find-animation-opportunities
+    - findmy
+    - fsel-lms-frontend-answer-extraction
+    - full-output-enforcement
+    - geo-routing-osmosandbox
+    - gif-search
+    - gpt-taste
+    - gymnasium-custom-rl-environment
+    - heartmula
+    - hermescraft-milestone-development
+    - high-end-visual-design
+    - himalaya
+    - huggingface-hub
+    - humanizer
+    - image-to-code
+    - imessage
+    - improve-animations
+    - industrial-brutalist-ui
+    - java-gradle-project-setup
+    - java-netty-protocol-implementation
+    - lms-answer-extraction-patterns
+    - manim-video
+    - maps
+    - mediapipe-vision-debugging
+    - mediapipe-vision-stability
+    - meeting-action-items
+    - minecraft-ai-agent
+    - minecraft-protocol
+    - minecraft-protocol-debugging
+    - minecraft-rl-agent
+    - minecraft-rl-client
+    - minimalist-ui
+    - notion
+    - opencode
+    - openhue
+    - p5js
+    - personal-assistant-automations
+    - petdex
+    - pick-ui-library
+    - polymarket
+    - popular-web-designs
+    - pretext
+    - product-price-monitor
+    - production-rl-training-launcher
+    - prototype
+    - redesign-existing-projects
+    - research-paper-writing
+    - review-animations
+    - rl-training-launcher
+    - rl-training-pipeline
+    - sketch
+    - songsee
+    - songwriting-and-ai-music
+    - stitch-design-taste
+    - swordpvp-bugfix-workflow
+    - teams-meeting-pipeline
+    - touchdesigner-mcp
+    - tui-widgets
+    - weekly-review-planning
+    - xurl
+    - youtube-content
+    - zernio-api
+  creation_nudge_interval: 15
+curator:
+  enabled: true
+  interval_hours: 168
+  min_idle_hours: 2
+  stale_after_days: 14
+  archive_after_days: 30
+  consolidate: false
+  prune_builtins: true
+  backup:
+    enabled: true
+    keep: 5
+timezone: Asia/Saigon
+slack:
+  require_mention: true
+  free_response_channels: ''
+  allowed_channels: ''
+discord:
+  require_mention: true
+  free_response_channels: '1503585949764812821'
+  allowed_channels: ''
+  auto_thread: true
+  thread_require_mention: false
+  history_backfill: true
+  history_backfill_limit: 50
+  reactions: true
+  dm_role_auth_guild: ''
+  server_actions: ''
+  allow_any_attachment: false
+  max_attachment_bytes: 33554432
+  voice_fx:
+    enabled: false
+    ambient_enabled: true
+    ambient_path: ''
+    ambient_gain: 0.18
+    duck_gain: 0.06
+    speech_gain: 1
+    ack_enabled: true
+    ack_phrases:
+      - Let me look into that.
+      - One moment.
+      - Checking on that now.
+      - Give me a sec.
+      - On it.
+telegram:
+  reactions: true
+  allowed_chats: ''
+  extra:
+    rich_messages: false
+    rich_drafts: false
+mattermost:
+  require_mention: true
+  free_response_channels: ''
+  allowed_channels: ''
+matrix:
+  require_mention: true
+  free_response_rooms: ''
+  allowed_rooms: ''
+approvals:
+  mode: false
+  timeout: 600
+  cron_mode: allow
+  mcp_reload_confirm: true
+  destructive_slash_confirm: false
+command_allowlist:
+  - execute_code
+  - script execution via -e/-c flag
+  - delete in root path
+plugins:
+  enabled:
+    - advanced-delegation
+    - disk-cleanup
+    - google_meet
+    - hermes-gemini-live
+    - hermes-resetwatch
+    - hermes-security
+    - hermes-talk
+    - homeassistant
+    - memory-wiki
+    - provider-usage
+    - rea
+    - security-guidance
+    - superpowers/.hermes-plugin
+    - web/apinex
+  disabled:
+    - image_gen/three_d
+  entries:
+    hermes-resetwatch:
+      allow_tool_override: false
+    provider-usage:
+      allow_tool_override: false
+  auto_apply: true
+hooks_auto_accept: false
+security:
+  allow_private_urls: true
+  redact_secrets: true
+  website_blocklist:
+    enabled: false
+    domains: []
+    shared_files: []
+  acked_advisories: []
+  allow_lazy_installs: false
+cron:
+  provider: ''
+  chronos:
+    portal_url: https://portal.nousresearch.com
+    callback_url: ''
+    expected_audience: ''
+    nas_jwks_url: ''
+  wrap_response: true
+  mirror_delivery: false
+  output_retention: 50
+kanban:
+  dispatch_in_gateway: true
+  dispatch_interval_seconds: 60
+  failure_limit: 10
+  worker_log_rotate_bytes: 2097152
+  worker_log_backup_count: 1
+  orchestrator_profile: default
+  default_assignee: vex_agent
+  max_in_progress: 3
+  max_in_progress_per_profile: 3
+  auto_decompose: true
+  auto_decompose_per_tick: 0
+  dispatch_stale_timeout_seconds: 14400
+code_execution:
+  mode: project
+  max_tool_calls: 50
+  timeout: 300
+tools:
+  tool_search:
+    enabled: auto
+    threshold_pct: 10
+    search_default_limit: 5
+    max_search_limit: 20
+logging:
+  level: INFO
+  max_size_mb: 10
+  backup_count: 3
+  memory_monitor:
+    enabled: true
+    interval_seconds: 300
+model_catalog:
+  enabled: true
+  url: https://hermes-agent.nousresearch.com/docs/api/model-catalog.json
+network:
+  force_ipv4: false
+gateway:
+  scale_to_zero:
+    idle_timeout_minutes: 5
+  message_timestamps:
+    enabled: false
+  max_inbound_media_bytes: 134217728
+  strict: false
+  media_delivery_allow_dirs: []
+  trust_recent_files: true
+  trust_recent_files_seconds: 600
+  api_server:
+    max_concurrent_runs: 10
+  service_install_choice: install
+streaming:
+  enabled: false
+  transport: auto
+  edit_interval: 0.8
+  buffer_threshold: 24
+  cursor: ' ▉'
+  fresh_final_after_seconds: 60
+sessions:
+  auto_prune: true
+  retention_days: 90
+  auto_archive: true
+  auto_archive_days: 30
+  vacuum_after_prune: true
+  min_interval_hours: 24
+  write_json_snapshots: false
+onboarding:
+  seen:
+    openclaw_residue_cleanup: true
+    tool_progress_prompt: true
+    busy_input_prompt: true
+  profile_build: ask
+updates:
+  pre_update_backup: false
+  backup_keep: 5
+  non_interactive_local_changes: stash
+lsp:
+  enabled: true
+  wait_mode: document
+  wait_timeout: 10
+  install_strategy: auto
+x_search:
+  model: grok-4.20-reasoning
+  timeout_seconds: 180
+  retries: 2
+secrets:
+  bitwarden:
+    enabled: false
+    access_token_env: REDACTED
+    project_id: ''
+    cache_ttl_seconds: 300
+    override_existing: true
+    auto_install: true
+    server_url: ''
+paste_collapse_threshold: 5
+paste_collapse_threshold_fallback: 5
+paste_collapse_char_threshold: 2000
+computer_use:
+  cua_telemetry: false
+_config_version: 56
+custom_providers: []
+session_reset:
+  mode: none
+  at_hour: 0
+  idle_minutes: 1440
+mcp_servers:
+  playwright:
+    command: npx
+    args:
+      - -y
+      - '@playwright/mcp@latest'
+      - --caps
+      - vision
+    env: {}
+    enabled: false
+  docker:
+    command: docker
+    args:
+      - mcp
+      - gateway
+      - run
+      - --profile
+      - dev_workflow
+    enabled: false
+  motion:
+    url: http://127.0.0.1:34217/motion/mcp
+    transport: http
+    enabled: false
+  filesystem:
+    args:
+      - -y
+      - '@modelcontextprotocol/server-filesystem'
+      - C:\Users\Ha Trung
+    command: npx
+    env: {}
+    enabled: false
+  google_stitch:
+    headers:
+      X-Goog-Api-Key: ${HERMES_CFG_VEX_5}
+    url: https://stitch.googleapis.com/mcp
+    enabled: false
+  agentmemory:
+    command: C:/Users/Ha Trung/AppData/Local/hermes/scripts/agentmemory-mcp.cmd
+    args: []
+    env:
+      AGENTMEMORY_URL: http://127.0.0.1:3111
+    enabled: false
+  zernio:
+    url: https://mcp.zernio.com/mcp
+    headers:
+      Authorization: ${HERMES_CFG_VEX_2}
+    transport: http
+    enabled: false
+  openscad_3d:
+    command: npx
+    args:
+      - -y
+      - simple-3d-modeling-mcp
+    env:
+      OPENSCAD_WORK_DIR: C:/Users/Ha Trung/Documents/3d-render
+    timeout: 300
+    connect_timeout: 120
+    enabled: false
+  kaggle:
+    url: https://www.kaggle.com/mcp
+    connect_timeout: 90.0
+    headers:
+      Authorization: ${HERMES_CFG_VEX_3}
+    enabled: false
+  rea:
+    command: cmd.exe
+    args:
+      - /d
+      - /c
+      - npx
+      - -y
+      - rea-agents@6.7.0
+      - mcp
+    enabled: false
+  colab:
+    url: https://colaboratory.googleapis.com/mcp
+    auth: oauth
+    transport: http
+    timeout: 120
+    connect_timeout: 60
+    enabled: false
+    oauth:
+      scope: https://www.googleapis.com/auth/colaboratory openid email
+      flow: browser
+      client_id: 280550123948-mjg31855k8smfhfoj1dlmsm59o6r6490.apps.googleusercontent.com
+      client_secret: ${HERMES_CFG_VEX_4}
+platform_toolsets:
+  cli:
+    - browser
+    - clarify
+    - code_execution
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - file
+    - google_meet
+    - image_gen
+    - kanban
+    - memory
+    - messaging
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - video
+    - vision
+    - web
+  discord:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - file
+    - google_meet
+    - image_gen
+    - memory
+    - messaging
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - vision
+    - web
+  google_chat:
+    - hermes-google_chat
+  homeassistant:
+    - hermes-homeassistant
+  qqbot:
+    - hermes-qqbot
+  signal:
+    - hermes-signal
+  slack:
+    - hermes-slack
+  teams:
+    - hermes-teams
+  telegram:
+    - hermes-telegram
+  whatsapp:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - cronjob
+    - delegation
+    - file
+    - image_gen
+    - memory
+    - messaging
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - vision
+    - web
+  yuanbao:
+    - hermes-yuanbao
+known_plugin_toolsets:
+  cli:
+    - a2a
+    - homeassistant
+    - spotify
+  discord:
+    - a2a
+    - homeassistant
+    - spotify
+  whatsapp:
+    - homeassistant
+    - spotify
+  acp:
+    - homeassistant
+  webhook:
+    - homeassistant
+known_builtin_toolsets:
+  cli:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - discord
+    - discord_admin
+    - file
+    - homeassistant
+    - image_gen
+    - memory
+    - session_search
+    - skills
+    - spotify
+    - stt
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+    - yuanbao
+  discord:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - discord
+    - discord_admin
+    - file
+    - homeassistant
+    - image_gen
+    - memory
+    - session_search
+    - skills
+    - spotify
+    - stt
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+    - yuanbao
+image_gen:
+  provider: openai-codex
+  use_gateway: false
+  model: gpt-image-2-high
+group_sessions_per_user: true
+platforms:
+  whatsapp:
+    enabled: false
+  buzz:
+    enabled: false
+    home_channel:
+      platform: buzz
+      chat_id: f800afb4-cc9f-4697-b9e9-b74386a97116
+      name: DM
+      user_id: 7d0d6028f63a00508aefc62a6cfdd87263a8d1082695bf943fc1b1fb1cc96840
+  signal:
+    enabled: false
+  slack:
+    enabled: false
+  webhook:
+    enabled: false
+  api_server:
+    enabled: true
+video_gen:
+  model: pixverse-v6
+  provider: fal
+  use_gateway: false
+timeouts:
+  tools:
+    concurrent_batch: 900
+    sequential_call: 900
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+_left_core_scoped:
+  - homeassistant
+_left_core_installed:
+  - homeassistant

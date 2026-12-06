@@ -1,0 +1,125 @@
+{
+  "jobs": [
+    {
+      "id": "f5bbda9312fe",
+      "name": "creative-inspo",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nCreative inspiration lúc 08:00 — giới thiệu cho anh 1 hiệu ứng/hiểu biết thiết kế MỚI.\n\nCHỐNG LẶP (30 NGÀY): Script Output liệt kê các hiệu ứng/layout pattern ĐÃ giới thiệu trong 30 ngày qua — TUYỆT ĐỐI không lặp lại bất kỳ cái nào (không Lenis, không bento, không mesh gradients... nếu chúng có trong danh sách).\n\nNHIỆM VỤ:\n- Chọn 1 hiệu ứng/hiểu biết thiết kế MỚI từ nguồn online (thiên về CDN library như phong cách anh thích).\n- Giới thiệu kèm cách áp dụng, gói gọn trong 2-4 bullets.\n\nGHI LEDGER (BẮT BUỘC): TRƯỚC KẾT THÚC, chạy shell:\npython \"C:/Users/Ha Trung/AppData/Local/hermes/profiles/zen_agent/scripts/topic_gate.py\" record \"<ten-library-hoac-pattern-tieng-anh>\"\nđể ledger nhớ.",
+      "skills": [
+        "obsidian"
+      ],
+      "skill": "obsidian",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "topic_gate.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": "self",
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * *",
+        "display": "0 8 * * *"
+      },
+      "schedule_display": "0 8 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 99
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:30.944863+07:00",
+      "next_run_at": "2026-12-07T08:00:00+07:00",
+      "last_run_at": "2026-12-06T17:05:49.918373+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T08:00:00+07:00",
+        "dispatched_at": "2026-12-06T17:04:03.671218+07:00",
+        "lateness_seconds": 32643.7,
+        "kind": "catch_up"
+      },
+      "last_failure": {
+        "at": "2026-11-29T08:37:48.950003+07:00",
+        "detail": "interrupted"
+      },
+      "canonical_completions": [
+        "065f7916a72d4bffb13d71a36fa759a2"
+      ],
+      "last_run_silent": false
+    },
+    {
+      "id": "b8b411cc55b5",
+      "name": "reflection-gratitude",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nLúc 21:00, gửi anh một lời nhắc suy ngẫm buổi tối thật ngắn gọn và ấm áp.\nMời anh ghi lại một điều hôm nay đã diễn ra tốt đẹp, và một điều để mong chờ vào ngày mai.\nGiữ dưới hai câu.",
+      "skills": [
+        "obsidian"
+      ],
+      "skill": "obsidian",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": "self",
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 21 * * *",
+        "display": "0 21 * * *"
+      },
+      "schedule_display": "0 21 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 103
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:34.745390+07:00",
+      "next_run_at": "2026-12-07T21:00:00+07:00",
+      "last_run_at": "2026-12-06T21:01:58.102088+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T21:00:00+07:00",
+        "dispatched_at": "2026-12-06T21:00:54.085317+07:00",
+        "lateness_seconds": 54.1,
+        "kind": "on_time"
+      },
+      "last_failure": {
+        "at": "2026-11-27T21:00:59.263509+07:00",
+        "detail": "RuntimeError: HTTP 401: Your authentication token is invalid. Please sign in again."
+      },
+      "canonical_completions": [
+        "e16cfd0666704b56bd287e09a1688c98"
+      ],
+      "last_run_silent": false
+    }
+  ],
+  "updated_at": "2026-12-06T21:01:59.774120+07:00"
+}

@@ -1,0 +1,134 @@
+name: hermes-talk
+version: 0.25.0
+requires_hermes: ">=0.23.0"
+manifest_version: 1
+kind: standalone
+description: "OpenAI Realtime speech-to-speech voice for Hermes: duplex talk with live tool calling."
+author: SmokeDev (TheSmokeDev)
+license: MIT
+provides_tools:
+  - phone_prepare
+  - phone_call
+  - phone_status
+  - phone_cancel
+  - phone_kill_switch
+  - phone_inbox
+  - phone_reply
+provides_hooks:
+  - on_session_end
+  - subagent_start
+  - subagent_stop
+  - post_tool_call
+  - pre_approval_request
+  - pre_tool_call
+  - pre_llm_call
+config_schema:
+  journal_enabled:
+    type: bool
+    default: false
+    label: "Experimental · Call journal"
+    description: Save text from standalone dashboard and Desktop Realtime calls. Off by default.
+  voice_language:
+    type: str
+    choices: [Auto, English, Spanish, French, German, Portuguese, Chinese, Japanese, Korean]
+    default: Auto
+    label: "Experimental · Voice language"
+    description: Auto follows the usual voice behavior. Choose a language to guide OpenAI transcription and replies on new calls.
+  echo_enabled:
+    type: bool
+    default: false
+    label: "Experimental · Use saved Echo"
+    description: Let the Echo command use your saved speaker. Echo only connects when you run the command.
+  echo_address:
+    type: str
+    default: ""
+    label: "Experimental · Echo address"
+    description: Hostname or local IP of a compatible Echo running hassmic. Used by hermes talk echo.
+  echo_gate_hold_ms:
+    type: int
+    default: 0
+    label: "Experimental · Speaker echo hold (ms)"
+    description: Terminal calls on loudspeakers with output delay, such as a TV over HDMI. Keeps the echo gate closed this many milliseconds after the voice stops so its last words are not heard as you. 0 keeps today's behavior.
+  discord_auto_join:
+    type: bool
+    default: false
+    label: "Experimental · Discord auto-join"
+    description: Let /talk join connect to the voice channel you are in when the bot is not in one yet. Only for users in TALK_DISCORD_OPERATOR_USER_IDS. Off keeps today's behavior (run /voice join first).
+  cascade_tts:
+    type: str
+    choices: [elevenlabs, openai]
+    default: elevenlabs
+    label: "Experimental · Cascade voice backend"
+    description: Text-to-speech used when TALK_VOICE_MODE=cascade. openai means any OpenAI-compatible /audio/speech server, such as a self-hosted model or a LiteLLM gateway. elevenlabs keeps today's behavior.
+  cascade_openai_base_url:
+    type: str
+    default: ""
+    label: "Experimental · Cascade OpenAI-compatible address"
+    description: Base URL of the OpenAI-compatible speech server, for example http://127.0.0.1:4000/v1. Plain http only on this computer. The key, if any, goes in TALK_CASCADE_OPENAI_API_KEY.
+  cascade_openai_model:
+    type: str
+    default: ""
+    label: "Experimental · Cascade OpenAI-compatible model"
+    description: Speech model id the server expects.
+  cascade_openai_voice:
+    type: str
+    default: ""
+    label: "Experimental · Cascade OpenAI-compatible voice"
+    description: Voice or speaker id the server expects.
+  phone_enabled:
+    type: bool
+    default: false
+    label: Phone mode
+    description: Enable optional Dograh calling in this Hermes conversation. Off by default.
+  phone_api_key:
+    type: secret
+    env: DOGRAH_API_KEY
+    label: Phone — Dograh API key
+  phone_base_url:
+    type: str
+    default: https://app.dograh.com
+    label: Phone — Dograh address
+  phone_workflow_id:
+    type: int
+    default: 0
+    label: Phone — dedicated workflow ID
+  phone_agent_uuid:
+    type: str
+    default: ""
+    label: Phone — dedicated Agent UUID
+  phone_telephony_configuration_id:
+    type: int
+    default: 0
+    label: Phone — carrier ID
+  phone_from_phone_number_id:
+    type: int
+    default: 0
+    label: Phone — caller number ID
+  phone_allowed_numbers:
+    type: list
+    default: []
+    label: Phone — owned test destinations
+  phone_owner_user_ids:
+    type: list
+    default: []
+    label: Phone — authenticated owners
+  phone_dialing_enabled:
+    type: bool
+    default: false
+    label: Phone — allow reviewed calls
+  phone_max_duration_seconds:
+    type: int
+    default: 120
+    label: Phone — maximum call seconds
+  phone_bridge_enabled:
+    type: bool
+    default: false
+    label: Phone — in-call questions and tasks
+  phone_bridge_token:
+    type: secret
+    env: DOGRAH_BRIDGE_TOKEN
+    label: Phone — bridge bearer secret
+  phone_bridge_public_url:
+    type: str
+    default: ""
+    label: Phone — authenticated bridge origin

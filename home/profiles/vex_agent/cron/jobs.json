@@ -1,0 +1,311 @@
+{
+  "jobs": [
+    {
+      "id": "ad6fdd6285ce",
+      "name": "coding-session-prep",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nChuẩn bị phiên coding cho anh lúc 06:30.\n- Dùng Script Output (coding_gate.py) cho GitHub PRs/issues/review requests và trạng thái repo local; KHÔNG chạy lại các check đó.\n- Nêu mọi coding todo hoặc note liên quan từ Hermes Memory Vault.\n- Đề xuất 2-3 task giá trị nhất cho hôm nay, kèm link repo/PR.\n- Ngắn gọn, actionable, tiếng Việt.",
+      "skills": [
+        "github",
+        "obsidian"
+      ],
+      "skill": "github",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "coding_gate.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 6 * * *",
+        "display": "30 6 * * *"
+      },
+      "schedule_display": "30 6 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 95
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:09.748668+07:00",
+      "next_run_at": "2026-12-08T06:30:00+07:00",
+      "last_run_at": "2026-12-07T06:32:10.356111+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-07T06:30:00+07:00",
+        "dispatched_at": "2026-12-07T06:30:09.711695+07:00",
+        "lateness_seconds": 9.7,
+        "kind": "on_time"
+      },
+      "canonical_completions": [
+        "dd4a270e8f604c0d8e33af712e89cbad"
+      ],
+      "last_failure": {
+        "at": "2026-11-29T08:37:48.582314+07:00",
+        "detail": "interrupted"
+      },
+      "last_run_silent": false
+    },
+    {
+      "id": "4e7c0e66a493",
+      "name": "repo-health-check",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nRepo health check.\nScript gate (repo_gate.py) đã fingerprint state các repo — app, hermes-agent: branch/HEAD/dirty/stash/upstream drift, open PRs — và CHỈ đánh thức em khi có thay đổi thật hoặc tới kỳ weekly full check. Lý do wake nằm trong '## Script Output'.\n\nViệc của em:\n1. Đọc fingerprint trong Script Output.\n2. Xác minh nhanh bằng tay vài lệnh git/gh cho các mục THAY ĐỔI (đừng tin fingerprint tuyệt đối với mục sắp báo action).\n3. Báo cáo gọn các phát hiện HÀNH ĐỘNG ĐƯỢC: uncommitted work cần quyết định, drift upstream đáng update-hermes, PR/CI cần xử lý.\n\nRàng buộc:\n- KHÔNG lặp lại các mục anh đã biết/đã quyết mà không đổi.\n- Không commit/push/fix gì cả — chỉ báo.\n- Repos monitor: Team-workspace/app và hermes-agent (nguồn sự thật danh sách là REPOS trong repo_gate.py).",
+      "skills": [
+        "github",
+        "obsidian"
+      ],
+      "skill": "github",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "repo_gate.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * *",
+        "display": "0 10 * * *"
+      },
+      "schedule_display": "0 10 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 91
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:13.728752+07:00",
+      "next_run_at": "2026-12-07T10:00:00+07:00",
+      "last_run_at": "2026-12-06T17:06:07.906663+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T10:00:00+07:00",
+        "dispatched_at": "2026-12-06T17:04:00.275006+07:00",
+        "lateness_seconds": 25440.3,
+        "kind": "catch_up"
+      },
+      "canonical_completions": [
+        "f3d4f29816c541279c08ffdb30138be9"
+      ],
+      "last_failure": {
+        "at": "2026-10-27T11:26:59.447386+07:00",
+        "detail": "interrupted"
+      },
+      "last_run_silent": false
+    },
+    {
+      "id": "e28b321e1c72",
+      "name": "dev-digest",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nDev digest 17:00.\n- Script Output liệt kê các topic ĐÃ giao trong 30 ngày qua — TUYỆT ĐỐI không chọn lại topic nào trong danh sách đó.\n- Chọn 1 mục fresh (HN trending / dev tool update / GitHub repo) thực sự đáng đọc; trình bày 2-3 bullets + link.\n- TRƯỚC KẾT THÚC message, chạy shell để ledger nhớ:\n  python \"C:/Users/Ha Trung/AppData/Local/hermes/profiles/vex_agent/scripts/topic_gate.py\" record \"<topic-keyword-tieng-anh-ngan>\"\n- Nếu không tìm được chủ đề mới chất lượng: report ngắn rằng hôm nay chưa có gì nổi bật (vẫn phải record gì đó rỗng-ish hoặc bỏ qua).",
+      "skills": [
+        "obsidian"
+      ],
+      "skill": "obsidian",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "topic_gate.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 17 * * *",
+        "display": "0 17 * * *"
+      },
+      "schedule_display": "0 17 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 104
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:17.230207+07:00",
+      "next_run_at": "2026-12-07T17:00:00+07:00",
+      "last_run_at": "2026-12-06T17:05:47.437404+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T17:00:00+07:00",
+        "dispatched_at": "2026-12-06T17:04:00.275006+07:00",
+        "lateness_seconds": 240.3,
+        "kind": "on_time"
+      },
+      "canonical_completions": [
+        "c13ac4352d56443fa65269427c64de1a"
+      ],
+      "last_failure": {
+        "at": "2026-11-27T19:43:11.931300+07:00",
+        "detail": "RuntimeError: HTTP 401: Your authentication token is invalid. Please sign in again."
+      },
+      "last_run_silent": false
+    },
+    {
+      "id": "5de5e5a98239",
+      "name": "disk-cleanup-watchdog",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nBáo cáo disk hằng tuần (Thứ Hai 08:00).\n- Phân tích disk report READ-ONLY trong Script Output (disk_report.py).\n- Nêu các mục ngốn dung lượng nhất (top space hogs) và đề xuất hành động cleanup/archive an toàn, kèm ước lượng dung lượng tiết kiệm được.\n- Ưu tiên temp/cache dirs.\n- KHÔNG xóa bất cứ thứ gì — chỉ báo cáo.\n- TUYỆT ĐỐI không đề xuất xóa Hermes cache/browser-use hoặc Windows Installer.\n- Ngắn gọn, tiếng Việt.",
+      "skills": [
+        "windows-disk-analysis"
+      ],
+      "skill": "windows-disk-analysis",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "disk_report.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * 1",
+        "display": "0 8 * * 1"
+      },
+      "schedule_display": "0 8 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 13
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:20.760975+07:00",
+      "next_run_at": "2026-12-07T08:00:00+07:00",
+      "last_run_at": "2026-11-30T11:16:54.734299+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-11-30T08:00:00+07:00",
+        "dispatched_at": "2026-11-30T11:10:12.664385+07:00",
+        "lateness_seconds": 11412.7,
+        "kind": "catch_up"
+      },
+      "canonical_completions": [
+        "e0cadf16fe384846be342b29bae721e2"
+      ]
+    },
+    {
+      "id": "242ada8455d8",
+      "name": "stw-kanban-watchdog",
+      "prompt": "=== QUY TẮC CRON CHUNG ===\n1. TIMING: Mở báo cáo bằng dòng thời gian thực tế lấy từ [CURRENT RUN TIME] và [SCHEDULED | DRIFT] ở đầu prompt. Ví dụ: \"🕐 Thứ Năm 13/11 14:32 — trễ 2m15s so với lịch 14:30\". Nếu DRIFT +0s ghi \"đúng giờ\". Drift >5m nghĩa là máy tắt/bận lúc giờ set — nêu ngắn gọn.\n2. CONTINUITY: Đọc \"## Your previous run's output\" nếu có. KHÔNG lặp nội dung đã báo lượt trước; chỉ báo phần MỚI, nối tiếp mạch cũ.\n3. DEDUP: Bỏ qua item đã báo trong previous output hoặc đã đánh dấu đã giao trong Script Output.\n4. SILENT: Không có gì mới đáng báo → trả lời DUY NHẤT \"[SILENT]\" (không thêm chữ nào).\n5. FORMAT: Tiếng Việt, gọn, đầu mục rõ ràng; không lan man.\n=== HẾT QUY TẮC CHUNG ===\n\nBạn là cron monitor cho Hermes kanban board `stw` (repo GitHub skappafrost/student-team-workspace).\n\nMỗi lần chạy là một phiên hoàn toàn mới (fresh session) — bạn KHÔNG có lịch sử trò chuyện. Toàn bộ ngữ cảnh nằm trong phần \"## Script Output\" ở trên, do gate script thu thập trước khi bạn chạy.\n\n## Nhiệm vụ (chỉ những gì trong Script Output)\n- **DONE-UNVERIFIED**: worker báo hoàn thành một task nhưng chưa xác minh. Xác minh độc lập, KHÔNG tin lời worker/PR body: fetch origin, kiểm tra diff (không được đụng file nào dưới `app/`), `gh pr checks` (4 job phải xanh), chạy pytest qua worktree (venv: `C:/Users/Ha Trung/Documents/Team-workspace/stw/backend/.venv/Scripts/python.exe`, baseline hiện tại khoảng 408+). Xác minh xong thì ghi kết quả bằng lệnh: `stw_kanban_gate.py verified <task_id> <PR-number>` (script nằm ở profiles/vex_agent/scripts/, dùng terminal).\n- **ZOMBIE**: worker chạy nhưng heartbeat quá cũ. Kiểm tra `hermes kanban --board stw show <id>` và log; nếu chết thật thì `reclaim` rồi `hermes kanban --board stw dispatch --max 2`.\n- **BLOCKED**: đọc lý do; nếu dependency đã xong thì `unblock`.\n- **STALL**: ready/todo >0 mà không có task nào running. Chạy `hermes kanban --board stw diagnostics`, rồi `dispatch --max 2`.\n- **MODEL-DEAD**: lỗi 401/403/503/model_not_found. Báo ngắn lại cho user (đổi model là do user quyết định, không tự ý đổi).\n- Các loại phát hiện còn lại (AUTO-CLOSED, HOUSEKEEPING, STATE-CHANGE): chỉ là thông tin, không cần hành động gì.\n\n## Giới hạn nghiêm ngặt\n- KHÔNG được tạo task mới, seed backlog, hay tự ý mở rộng phạm vi.\n- KHÔNG được tự ý đổi model/provider của worker.\n- KHÔNG được merge PR (chỉ user mới merge), không force-push, không xóa branch.\n- Im lặng là bình thường: nếu Script Output trống hoặc không có gì đáng báo cáo, trả về đúng `[SILENT]` và không làm gì thêm.\n- Khi cần chạy lệnh, nhớ dùng board flag: `hermes kanban --board stw ...`.\n\n## Báo cáo\nNgắn gọn. Kết thúc bằng đếm trạng thái board (running/todo/done). Nếu không có gì để báo, trả về `[SILENT]`.",
+      "skills": [],
+      "skill": null,
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "stw_kanban_gate.py",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "interval",
+        "minutes": 30,
+        "display": "every 30m"
+      },
+      "schedule_display": "every 30m",
+      "repeat": {
+        "times": null,
+        "completed": 1551
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-09-17T17:42:51.235022+07:00",
+      "next_run_at": "2026-12-07T06:53:13.510366+07:00",
+      "last_run_at": "2026-12-07T06:23:13.510366+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "failure_streak": 0,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-07T06:22:15.688509+07:00",
+        "dispatched_at": "2026-12-07T06:23:09.731132+07:00",
+        "lateness_seconds": 54.0,
+        "kind": "on_time"
+      },
+      "canonical_completions": [
+        "b7b7a21f0df94af48a25c10783ef0acd"
+      ],
+      "last_failure": {
+        "at": "2026-11-18T20:32:29.518943+07:00",
+        "detail": "GatewayUnavailableError: Gateway starting: deadline"
+      },
+      "last_run_silent": true
+    }
+  ],
+  "updated_at": "2026-12-07T06:32:11.579254+07:00"
+}

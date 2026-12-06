@@ -1,0 +1,62 @@
+{
+  "jobs": [
+    {
+      "id": "1e0dcaecbcf5",
+      "name": "weekly-system-maintenance",
+      "prompt": "Run the weekly read-only system maintenance scanner and deliver its output. Do not fix anything automatically.",
+      "skills": [
+        "obsidian"
+      ],
+      "skill": "obsidian",
+      "model": "kilo-auto/free",
+      "provider": "kilocode",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "weekly_system_maintenance.py",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 20 * * 0",
+        "display": "0 20 * * 0"
+      },
+      "schedule_display": "0 20 * * 0",
+      "repeat": {
+        "times": null,
+        "completed": 15
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-23T10:03:42.283358+07:00",
+      "next_run_at": "2026-12-13T20:00:00+07:00",
+      "last_run_at": "2026-12-06T20:03:03.023422+07:00",
+      "last_status": "error",
+      "last_error": "Script exited with code 1\nstdout:\n# Weekly System Maintenance Scan\n**Profile:** main\n**Scan time:** 2026-12-06T20:00:54.612059+07:00\n**Overall:** FAIL\n**Report file:** C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\cron\\output\\weekly-system-review\\maintenance_scan_2026-12-06_20-03-02.json\n\n| Check | Status | Detail |\n|-------|--------|--------|\n| hermes_cli | ok | Hermes Agent v0.23.6+1184.g61c7946 (2026.9.24) · upstream 08479023\nInstall directory: C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\hermes-agent\nInstall method: git\nPython: 3.11.15\nOpenAI SDK: 2.24.0\nUpdate available — run 'hermes update' |\n| hermes_profiles | ok | Profile          Model                        Gateway      Alias        Distribu |\n| vault | ok | 1631 notes @ Hermes Memory |\n| memory_recall | warn | [WinError 10061] No connection could be made because the target machine actively refused it |\n| web_search | warn | [WinError 10061] No connection could be made because the target machine actively refused it |\n| file_io | ok | write/read ok |\n| cron_list | ok | ┌─────────────────────────────────────────────────────────────────────────┐ │    |\n| disk_space | warn | 11.3GB free (94.4% used) |\n| git_repos | ok | 1 repos checked |\n| tool_file_access | fail | C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\tools\\git-2.53.0+3-win32-x64\\mingw64\\bin\\Atlassian.Bitbucket.dll; C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\tools\\git-2.53.0+3-win32-x64\\mingw64\\bin\\Avalonia.Base.dll; C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\tools\\git-2.53.0+3-win32-x64\\mingw64\\bin\\Avalonia.Controls.dll -- repair: powershell -File C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\scripts\\hermes-tool-acl-repair.ps1 (elevated) |\n| elevated_writers | ok |  |\n| firecrawl_api | warn | [WinError 10061] No connection could be made because the target machine actively refused it |\n| vilao_monitor | warn | [WinError 10061] No connection could be made because the target machine actively refused it |",
+      "last_delivery_error": null,
+      "failure_streak": 3,
+      "deliver": "local,discord",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T20:00:00+07:00",
+        "dispatched_at": "2026-12-06T20:00:53.633953+07:00",
+        "lateness_seconds": 53.6,
+        "kind": "on_time"
+      },
+      "last_failure": {
+        "at": "2026-12-06T20:03:03.023422+07:00",
+        "detail": "Script exited with code 1\nstdout:\n# Weekly System Maintenance Scan\n**Profile:** main\n**Scan time:** 2026-12-06T20:00:54.612059+07:00\n**Overall:** FAIL\n**Report file:** C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\cron\\output\\weekly-system-review\\maintenance_scan_2026-12-06_20-03-02.json\n\n| Check | Status | Detail |\n|-------|--------|--------|\n| hermes_cli | ok | Hermes Agent v0.23.6+1184.g61c7946 (2026.9.24) · upstream 08479023\nInstall directory: C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\hermes-agent\nInstall method: git\nPython: 3.11.15\nOpenAI SDK: 2.24.0\nUpdate available — run 'hermes update' |\n| hermes_profiles | ok | Profile          Model                        Gateway      Alias        Distribu |\n| vault | ok | 1631 notes @ Hermes Memory |\n| memory_recall | warn | [WinError 10061] No connection could be made because the target machine actively refused it |\n| web_search | warn | [WinError 10061] No connection could be made because the target machine actively refused it |\n| file_io | ok | write/read ok |\n| cron_list | ok | ┌─────────────────────────────────────────────────────────────────────────┐ │    |\n| disk_space | warn | 11.3GB free (94.4% used) |\n| git_repos | ok | 1 repos checked |\n| tool_file_access | fail | C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\tools\\git-2.53.0+3-win32-x64\\mingw64\\bin\\Atlassian.Bitbucket.dll; C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\tools\\git-2.53.0+3-win32-x64\\mingw64\\bin\\Avalonia.Base.dll; C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\tools\\git-2.53.0+3-win32-x64\\mingw64\\bin\\Avalonia.Controls.dll -- repair: powershell -File C:\\Users\\Ha Trung\\AppData\\Local\\hermes\\scripts\\hermes-tool-acl-repair.ps1 (elevated) |\n| elevated_writers | ok |  |\n| firecrawl_api | warn | [WinError 10061] No connection could be made because the target machine actively refused it |\n| vilao_monitor | warn | [WinError 10061] No connection could be made because the target machine actively refused it |"
+      },
+      "last_run_silent": false
+    }
+  ],
+  "updated_at": "2026-12-06T20:03:03.036141+07:00"
+}

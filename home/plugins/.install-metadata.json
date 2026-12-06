@@ -1,0 +1,84 @@
+{
+  "advanced-delegation": {
+    "catalog": {
+      "name": "advanced-delegation",
+      "pin": "610da681bc9d1ce86b7ce600ace33d3e614d09c9",
+      "repo": "https://github.com/NousResearch/hermes-official-plugins",
+      "sha": "610da681bc9d1ce86b7ce600ace33d3e614d09c9",
+      "tier": "official"
+    },
+    "pinned": true,
+    "revision": "610da681bc9d1ce86b7ce600ace33d3e614d09c9",
+    "source": "https://github.com/NousResearch/hermes-official-plugins#advanced-delegation"
+  },
+  "elevenlabs-sound-effects": {
+    "catalog": {
+      "name": "elevenlabs-sound-effects",
+      "pin": "e7a218f26db88426ab3e7376f0e000b6e356f5e7",
+      "repo": "https://github.com/NousResearch/hermes-official-plugins",
+      "sha": "e7a218f26db88426ab3e7376f0e000b6e356f5e7",
+      "tier": "official"
+    },
+    "pinned": true,
+    "revision": "e7a218f26db88426ab3e7376f0e000b6e356f5e7",
+    "source": "https://github.com/NousResearch/hermes-official-plugins#elevenlabs-sound-effects"
+  },
+  "hermes-relay": {
+    "pinned": false,
+    "revision": "5cd18f8607a754fd15184b5f3bd07868f6cc2247",
+    "source": "https://github.com/Codename-11/hermes-relay.git#plugin"
+  },
+  "hermes-security": {
+    "catalog": {
+      "name": "hermes-security",
+      "pin": "f814c83d070944b376f16b20379867d64cef3d4b",
+      "repo": "https://github.com/NousResearch/hermes-official-plugins",
+      "sha": "f814c83d070944b376f16b20379867d64cef3d4b",
+      "tier": "official"
+    },
+    "pinned": true,
+    "revision": "f814c83d070944b376f16b20379867d64cef3d4b",
+    "source": "https://github.com/NousResearch/hermes-official-plugins#hermes-security"
+  },
+  "hermes-talk": {
+    "pinned": false,
+    "revision": "6772e9b102d60059aa703ba4b25effb7f73a6ddc",
+    "source": "https://github.com/TheSmokeDev/hermes-talk"
+  },
+  "homeassistant": {
+    "catalog": {
+      "name": "homeassistant",
+      "pin": "f814c83d070944b376f16b20379867d64cef3d4b",
+      "repo": "https://github.com/NousResearch/hermes-official-plugins",
+      "sha": "f814c83d070944b376f16b20379867d64cef3d4b",
+      "tier": "official"
+    },
+    "pinned": true,
+    "revision": "f814c83d070944b376f16b20379867d64cef3d4b",
+    "source": "https://github.com/NousResearch/hermes-official-plugins#homeassistant"
+  },
+  "memory-wiki": {
+    "catalog": {
+      "name": "hermes-memory-wiki",
+      "pin": "f814c83d070944b376f16b20379867d64cef3d4b",
+      "repo": "https://github.com/NousResearch/hermes-official-plugins",
+      "sha": "f814c83d070944b376f16b20379867d64cef3d4b",
+      "tier": "official"
+    },
+    "pinned": true,
+    "revision": "f814c83d070944b376f16b20379867d64cef3d4b",
+    "source": "https://github.com/NousResearch/hermes-official-plugins#memory-wiki"
+  },
+  "phone-harness": {
+    "catalog": {
+      "name": "phone-harness",
+      "pin": "549d300e317a76ec8f493600cb04c69ba4f9d97d",
+      "repo": "https://github.com/phone-harness/phone-harness",
+      "sha": "549d300e317a76ec8f493600cb04c69ba4f9d97d",
+      "tier": "community"
+    },
+    "pinned": true,
+    "revision": "549d300e317a76ec8f493600cb04c69ba4f9d97d",
+    "source": "https://github.com/phone-harness/phone-harness#integrations/hermes"
+  }
+}
